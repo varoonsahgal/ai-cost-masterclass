@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate — Token Tycoon</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/art/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 24px; }
+  .cert {
+    width: min(900px, 96vw); aspect-ratio: 10/7;
+    background:
+      radial-gradient(700px 400px at 85% -10%, rgba(245,197,66,.12), transparent 60%),
+      linear-gradient(180deg, var(--vault-800), var(--vault-900));
+    border: 3px solid var(--gold-500); outline: 2px solid var(--ink-edge); outline-offset: -10px;
+    border-radius: 18px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 40px 48px; position: relative;
+  }
+  .cert .seal { position: absolute; top: 26px; left: 30px; width: 72px; }
+  .cert .penny { position: absolute; bottom: 20px; right: 26px; width: 120px; opacity: .95; }
+  .cert .kicker { font-family: var(--font-mono); color: var(--gold-400); letter-spacing: .3em; text-transform: uppercase; font-size: .75rem; }
+  .cert h1 { font-size: clamp(1.8rem, 4.5vw, 3rem); margin: .3em 0 .1em; }
+  .cert .name {
+    font-family: var(--font-display); font-size: clamp(1.6rem, 4vw, 2.6rem);
+    color: var(--gold-300); border-bottom: 2px dashed var(--gold-700);
+    padding: 0 30px 6px; margin: 18px 0 10px; min-width: 50%;
+  }
+  .cert .deed { color: var(--ink-2); max-width: 620px; font-size: .98rem; }
+  .cert .fine { color: var(--ink-3); font-size: .72rem; margin-top: 18px; max-width: 560px; }
+  .controls { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .controls, .topnote { display: none; }
+    .cert { box-shadow: none; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<p class="topnote muted small">Type your name below, then print — landscape works best.</p>
+
+<div class="cert" role="img" aria-label="Certificate of completion: Certified Token Tycoon">
+  <img class="seal coin" src="assets/art/coin.svg" alt="">
+  <img class="penny" src="assets/art/penny.svg" alt="Penny Billions giving an approving grin">
+  <div class="kicker">AI Cost Management &amp; Token Utilization</div>
+  <h1>Certified <span class="gold">Token Tycoon</span></h1>
+  <div class="name" id="cert-name">Your Name Here</div>
+  <p class="deed">has survived a full day of token economics, cache invalidation, routing arithmetic and FinOps discipline; can forecast per completed task, divide by the success rate, and will never again quote a hit rate without its false-hit rate.</p>
+  <p class="fine">This certificate confers bragging rights only. It does not confer budget. Net worth of bearer unchanged (see Module 1: measure before you claim).</p>
+</div>
+
+<div class="controls">
+  <input type="text" id="name-input" placeholder="Your name" style="max-width:240px" aria-label="Your name">
+  <button class="btn" id="print-btn" type="button">🖨 Print it</button>
+</div>
+
+<script>
+(function () {
+  var el = document.getElementById('cert-name');
+  var input = document.getElementById('name-input');
+  var fromUrl = new URLSearchParams(location.search).get('name');
+  function set(n) {
+    var name = (n || '').trim().slice(0, 60);
+    el.textContent = name || 'Your Name Here';
+    document.title = (name ? name + ' — ' : '') + 'Certified Token Tycoon';
+  }
+  if (fromUrl) { input.value = fromUrl; set(fromUrl); }
+  input.addEventListener('input', function () { set(input.value); });
+  document.getElementById('print-btn').addEventListener('click', function () { window.print(); });
+})();
+</script>
+
+</body>
+</html>

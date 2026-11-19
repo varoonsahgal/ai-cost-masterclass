@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 03 · Context compression — Token Tycoon</title>
+<meta name="description" content="Shrinking prompts without losing the answer: the by-hand checklist, the compress/never-compress boundary, and the eval that proves quality held.">
+<link rel="icon" href="../assets/art/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/art/coin.svg" alt=""> Token Tycoon</a>
+    <nav>
+      <a href="../index.html#schedule">The Day</a>
+      <a href="../index.html#modules" class="active">Modules</a>
+      <a href="../slides/index.html">Slides</a>
+      <a href="../playbook.html">Playbook</a>
+      <a href="../instructor.html">Instructor</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="tag outline" href="https://github.com/varoonsahgal/ai-cost-masterclass">GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> › <a href="../index.html#modules">Modules</a> › 03</p>
+
+  <h1>03 · Shrinking prompts without losing the answer</h1>
+  <div class="meta-row">
+    <span class="tag">Lesson 03</span>
+    <span class="tag outline">Module 2 · Context shape</span>
+    <span class="tag outline">~70 min total</span>
+    <span class="tag outline">API key for the eval cells</span>
+  </div>
+
+  <h2>The situation</h2>
+  <p>Mature prompt stacks accrete. Five to fifteen percent of one is a single rule stated three times by three different authors; stale instructions nobody deleted cost tokens <em>and</em> degrade output — free twice; the few-shot set has eight examples because nobody re-justified it. An hour of by-hand work — dedupe, structure, trim the examples, delete the stale, compact the delimiters — typically takes <strong>20–40% off with no measurable quality loss</strong> and no tooling. Algorithmic compressors (LLMLingua and friends, 2–20× in the papers) exist, but they are situational — and dangerous on the wrong component.</p>
+
+  <h2>The one concept</h2>
+  <p>The boundary matters more than the technique. <strong>Safe to compress:</strong> verbose instructions, retrieved prose, history — meaning survives paraphrase. <strong>Compress, then re-evaluate:</strong> few-shot examples, tool descriptions, output specs — the format itself carries meaning. <strong>Never compress:</strong> code, numbers, identifiers, dates, legal citations — anything you assert as fact. A dropped digit is not a quality regression; it is an incident. And every claimed saving needs a fixed eval set behind it: a saving you cannot prove is a regression you have not found yet.</p>
+
+  <h2>What you'll do</h2>
+  <div class="grid">
+    <div class="card exercise guided">
+      <div class="kind">Guided · ~25 min</div>
+      <h3>See the mechanism working</h3>
+      <p>Run notebook 03 top to bottom: apply the five-step hand checklist to take a prompt from 349 to 119 tokens, then run the quality eval twice on each version — and see why one run proves nothing.</p>
+    </div>
+    <div class="card exercise">
+      <div class="kind">Unguided challenge · ~20 min</div>
+      <h3>Budget: 150 tokens</h3>
+      <p><strong>Goal:</strong> compress a ~400-token prompt in the notebook to ≤150 tokens.</p>
+      <p><strong>Constraints:</strong> the five-question eval must still score 5/5; everything the eval depends on must survive.</p>
+      <p><strong>Acceptance:</strong> the acceptance cell prints <code>PASS</code> with your token count and eval score.</p>
+    </div>
+    <div class="card exercise breakfix">
+      <div class="kind">Break-fix · ~10 min</div>
+      <h3>The compression that ate the invoice</h3>
+      <p><strong>Symptom:</strong> a compressed prompt in the notebook fails the eval on exactly one question. Find what was compressed that never should have been, fix it, and name the never-compress category it belongs to. Hints are folded in the notebook — attempt first.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:28px">
+    <a class="btn" href="https://colab.research.google.com/github/varoonsahgal/ai-cost-masterclass/blob/main/notebooks/03_context_compression.ipynb">▶ Open notebook 03 in Colab</a>
+    <a class="btn ghost" href="../slides/index.html?s=29">Slides for this module</a>
+  </p>
+
+  <h2>Check yourself (before you peek)</h2>
+  <ul>
+    <li>You cut 500 tokens from a system prompt sent on 3 million calls a month at $2 per million input tokens. What is that worth — and what would it have been worth if the prefix were already cached?</li>
+    <li>The compressed prompt scores 5/5 on one run; the original scored 4/5 on one run. Is the compressed version better?</li>
+    <li>A colleague wants to run LLMLingua over the whole request, tool results included — order IDs, invoice totals and all. What is the risk?</li>
+  </ul>
+  <p class="muted small">Answers are folded inside the notebook's Check-yourself section.</p>
+
+  <div class="callout">
+    <div class="title">Takeaway</div>
+    Compression is a per-component decision, never per-request. Split the prompt, compress the safe parts, leave the rest byte-exact — and prove it on a fixed eval set.
+  </div>
+
+  <div class="next-prev">
+    <a href="02.html">← Prev: 02 · Prompt caching</a>
+    <a href="04.html">Next: 04 · What RAG really costs →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Token Tycoon · AI Cost Management &amp; Token Utilization. All stats trace to the <a href="../playbook.html#sources">research dossier</a> — comic numbers are jokes, labeled as such.</p>
+  </div>
+</footer>
+
+</body>
+</html>

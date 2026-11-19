@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 02 · Prompt caching — Token Tycoon</title>
+<meta name="description" content="Prompt caching, and how to break it without noticing: the silent-miss bug, the break-even arithmetic, and why a 90% discount is about 30% off the bill.">
+<link rel="icon" href="../assets/art/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/art/coin.svg" alt=""> Token Tycoon</a>
+    <nav>
+      <a href="../index.html#schedule">The Day</a>
+      <a href="../index.html#modules" class="active">Modules</a>
+      <a href="../slides/index.html">Slides</a>
+      <a href="../playbook.html">Playbook</a>
+      <a href="../instructor.html">Instructor</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="tag outline" href="https://github.com/varoonsahgal/ai-cost-masterclass">GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> › <a href="../index.html#modules">Modules</a> › 02</p>
+
+  <h1>02 · Prompt caching, and how to break it without noticing</h1>
+  <div class="meta-row">
+    <span class="tag">Lesson 02</span>
+    <span class="tag outline">Module 2 · Context shape</span>
+    <span class="tag outline">~75 min total</span>
+    <span class="tag outline">API key required</span>
+  </div>
+
+  <h2>The situation</h2>
+  <p>Prompt caching pays for itself on the second call: the provider stores the computed state of your prompt's stable prefix and rents it back to you at roughly a tenth of the price. Yet teams turn it on and the bill barely moves — because a session timestamp at the top of the system prompt, a user ID interpolated into the opening instruction, or tool schemas serialized in a non-deterministic key order changes the prefix on every call. The cache misses <em>silently</em>, at full price, and nothing in the response shouts about it.</p>
+
+  <h2>The one concept</h2>
+  <p>Caching is not a feature flag — it is a <strong>prompt-ordering discipline</strong>. Static content first, in a fixed order: system prompt → tool schemas → stable policy. Then the dynamic tail: retrieved context → history → user message. Breakpoint at the end of the stable block. Then do the arithmetic out loud before someone does it for you: cache reads are 90% off <em>input</em>, but output is 5–6× the price of input and is never cached — so at a realistic 80% hit rate, the 90% headline lands as roughly <strong>30% off the total bill</strong>. Thirty percent is an excellent return for one hour of work. It is just not ninety.</p>
+
+  <h2>What you'll do</h2>
+  <div class="grid">
+    <div class="card exercise guided">
+      <div class="kind">Guided · ~25 min</div>
+      <h3>See the mechanism working</h3>
+      <p>Run notebook 02 top to bottom: a cold cache write, a hit, then a silent miss caused by one changing token — and the fix. Work out the break-even point, then compute what caching does to the whole bill, not just the input line.</p>
+    </div>
+    <div class="card exercise">
+      <div class="kind">Unguided challenge · ~20 min</div>
+      <h3>Ninety percent, or bust</h3>
+      <p><strong>Goal:</strong> the notebook hands you a prompt builder whose output never caches. Reorder and stabilize it until the cache-read share is ≥80% on a 50-call replay.</p>
+      <p><strong>Constraints:</strong> the dynamic information still has to reach the model — you may move it, not delete it.</p>
+      <p><strong>Acceptance:</strong> the acceptance cell prints <code>PASS</code> with your measured cache-read share.</p>
+    </div>
+    <div class="card exercise breakfix">
+      <div class="kind">Break-fix · ~15 min</div>
+      <h3>The cache that never hits</h3>
+      <p><strong>Symptom:</strong> a replay in the notebook shows a 0% cache hit rate on a workload that should cache beautifully. Find why and fix it. Hints are folded in the notebook — use them only after a real attempt.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:28px">
+    <a class="btn" href="https://colab.research.google.com/github/varoonsahgal/ai-cost-masterclass/blob/main/notebooks/02_prompt_caching.ipynb">▶ Open notebook 02 in Colab</a>
+    <a class="btn ghost" href="../slides/index.html?s=16">Slides for this module</a>
+  </p>
+
+  <h2>Check yourself (before you peek)</h2>
+  <ul>
+    <li>A system prompt opens with <code>You are helping {customer_name}.</code> followed by 6,000 tokens of fixed instructions. What does that do to caching — and where would you move the name?</li>
+    <li>A response reports <code>prompt_tokens = 5,200</code> and <code>cached_tokens = 5,000</code>. How many input tokens were billed at full price?</li>
+    <li>A workload is 1,000 input and 1,000 output tokens per call, with output at 5× the input price. Best case — a 100% hit rate — roughly what does caching save?</li>
+  </ul>
+  <p class="muted small">Answers are folded inside the notebook's Check-yourself section.</p>
+
+  <div class="callout">
+    <div class="title">Takeaway</div>
+    Caching is a prompt-ordering discipline: put everything that never changes at the top, set the breakpoint, and stop paying twice for it. And quote the saving against the total bill — a 90% input discount is roughly 30% off the whole invoice.
+  </div>
+
+  <div class="next-prev">
+    <a href="01.html">← Prev: 01 · Token economics</a>
+    <a href="03.html">Next: 03 · Context compression →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Token Tycoon · AI Cost Management &amp; Token Utilization. All stats trace to the <a href="../playbook.html#sources">research dossier</a> — comic numbers are jokes, labeled as such.</p>
+  </div>
+</footer>
+
+</body>
+</html>

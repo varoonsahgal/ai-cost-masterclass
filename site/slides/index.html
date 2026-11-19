@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides — Token Tycoon · AI Cost Management</title>
+<meta name="description" content="HTML slide deck: AI Cost Management and Token Utilization — token economics, context optimization, intelligent routing, and the FinOps loop.">
+<link rel="icon" href="../assets/art/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body class="deck-body">
+
+<div id="stage">
+
+<!-- ====================== OPENING ====================== -->
+
+<section class="slide title active" data-notes="Welcome. One-day format. The whole day in one line: unit prices collapsed, bills went up — and that's an architecture problem, which means it's yours to fix.">
+  <div class="coin-row"><img class="coin" src="../assets/art/coin.svg" width="110" height="110" alt="gold token coin"></div>
+  <div class="kicker">One-day masterclass · Token Tycoon edition</div>
+  <h1>AI Cost Management<br>and <span style="color:var(--gold-400)">Token Utilization</span></h1>
+  <p class="sub" style="font-size:26px">Token economics, context optimization, intelligent routing, and the FinOps loop that keeps AI spend defensible.</p>
+</section>
+
+<section class="slide" data-notes="Let the three numbers land one at a time. The resolution is Jevons: cheaper tokens made orgs consume more tokens per task.">
+  <div class="kicker">Where we are</div>
+  <h2>Three numbers that should not be true <span class="gold">at the same time</span></h2>
+  <div class="body">
+    <div class="statrow">
+      <div class="statbox green">
+        <div class="n green">280×</div>
+        <div class="t">Cheaper GPT-3.5-class inference: $20/M tokens (Nov 2022) → $0.07/M (Oct 2024) at equivalent MMLU.</div>
+        <div class="s">Stanford HAI AI Index 2025; a16z "LLMflation" (2024)</div>
+      </div>
+      <div class="statbox red">
+        <div class="n red">$12.5B</div>
+        <div class="t">Enterprise foundation-model API spend in 2025 — part of $37B total enterprise GenAI spend. It rose <em>despite</em> per-unit deflation.</div>
+        <div class="s">Menlo Ventures, Dec 2025, State of Generative AI in the Enterprise</div>
+      </div>
+      <div class="statbox">
+        <div class="n">98%</div>
+        <div class="t">of FinOps practitioners now manage AI spend — up from 31% two years ago. FinOps for AI is their #1 forward-looking priority.</div>
+        <div class="s">FinOps Foundation, State of FinOps 2026 (n=1,192)</div>
+      </div>
+    </div>
+    <div class="punch">Jevons Paradox: making tokens cheaper did not lower bills — it made organizations consume more tokens per task. <strong>Unit prices collapsed. Bills went up.</strong></div>
+  </div>
+</section>
+
+<section class="slide quote" data-notes="Cost surprises force cuts. Volatility is the silent killer: one model swap, one prompt change, one team doubling volume.">
+  <blockquote>AI projects are approved on capability.<br>They are killed on <span style="color:var(--alarm-red)">cost</span>.</blockquote>
+  <div class="body" style="flex:0">
+    <div class="statrow two" style="margin-top:40px">
+      <div class="statbox red"><div class="n red">78%</div><div class="t">of IT leaders were hit with unexpected charges from AI or consumption-based pricing in the past 12 months.</div></div>
+      <div class="statbox red"><div class="n red">61%</div><div class="t">were forced to cut projects or initiatives because of unplanned SaaS cost increases.</div></div>
+    </div>
+  </div>
+  <div class="src">Zylo 2026 SaaS Management Index (n=218 IT leaders). One model swap, one prompt change, one team doubling its volume — and nobody saw the invoice coming.</div>
+</section>
+
+<section class="slide" data-notes="You are not being overcharged — you are consuming a different product than you budgeted for.">
+  <div class="kicker">The paradox, resolved</div>
+  <h2>Why cheaper tokens still produce <span class="gold">bigger invoices</span></h2>
+  <div class="body">
+    <div class="vs">
+      <div class="col good">
+        <div class="head">What got cheaper · ↓ ~50×/yr</div>
+        <ul>
+          <li>9× to 900×/yr price declines on individual tasks</li>
+          <li>Cache-hit input: <strong>50–97.5% cheaper</strong> than standard</li>
+          <li>Async batch: often <strong>~50% cheaper</strong></li>
+          <li>Lower-cost models handle many bounded tasks</li>
+        </ul>
+      </div>
+      <div class="col bad">
+        <div class="head">What got more expensive · ↑ 5–30×</div>
+        <ul>
+          <li><strong>More context</strong>: system prompts, retrieval, history</li>
+          <li><strong>More calls</strong>: planning, tools, retries, repair loops</li>
+          <li><strong>More output</strong>: reasoning tokens billed as output</li>
+          <li><strong>More users</strong> and more embedded AI features</li>
+        </ul>
+      </div>
+    </div>
+    <div class="punch">This is Jevons' paradox with a login screen. Price per token fell. Tokens per task rose faster. You are not being overcharged — <strong>you are consuming a different product than you budgeted for.</strong></div>
+  </div>
+  <div class="src">Epoch AI (2025); Gartner (Mar 2026) — agentic tasks consume 5–30× the tokens of a standard chatbot exchange; Deloitte, "The Pivot to Tokenomics" (2026).</div>
+</section>
+
+<section class="slide" data-notes="The variable was WHEN governance arrived, not budget or discipline. Uber: controls after the spend. Coinbase: defaults before it. Theme returns in Module 4.">
+  <div class="kicker">Two companies, the same arithmetic, opposite endings</div>
+  <h2>Uber reached for <span style="color:var(--alarm-red)">controls</span>. Coinbase built <span style="color:var(--bill-green)">defaults</span>.</h2>
+  <div class="body">
+    <div class="vs">
+      <div class="col bad">
+        <div class="head">Uber · controls applied AFTER the spend</div>
+        <ul>
+          <li>Claude Code to ~5,000 engineers (Dec 2025); 84% agentic-coding adoption by March</li>
+          <li>The rollout <strong>succeeded on every measure</strong>: 70% of committed code AI-generated</li>
+          <li>By April, the entire 2026 AI budget was gone — in <strong>4 months</strong></li>
+          <li>The response: a cap — $1,500 per employee, per tool, per month</li>
+        </ul>
+      </div>
+      <div class="col good">
+        <div class="head">Coinbase · defaults designed BEFORE the spend</div>
+        <ul>
+          <li><strong>Bill halved</strong> while token usage kept growing</li>
+          <li>Method: better defaults, routing and caching in an internal gateway — not friction and alerts</li>
+          <li>LibreChat cache hit rate: 5% → ~50%</li>
+          <li>91% of employees never hit their caps — caps solved a problem 9% had</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="src">Uber engineering spend reported 2026 (Bloomberg, 2 Jun 2026); Brian Armstrong, Coinbase, June 2026. The fix is defaults, not caps — we return to this in Module 4.</div>
+</section>
+
+<section class="slide quote" data-notes="Read the cause again: architecture and operations, not vendor pricing. Which means it sits inside your control. That's the hopeful part.">
+  <blockquote>Through 2028, at least 50% of GenAI projects will overrun their budgeted costs due to poor architectural choices and lack of operational know-how.</blockquote>
+  <div class="attrib">Gartner, June 2026 · Inference is projected to reach ≥70% of a model's lifetime cost</div>
+  <div class="punch" style="margin-top:36px">Read the cause again: <strong>architecture and operations.</strong> Not vendor pricing. Which means it sits inside your control.</div>
+</section>
+
+<section class="slide" data-notes="Four outcomes, one per module. This is the contract for the day.">
+  <div class="kicker">What you will be able to do by end of day</div>
+  <h2>Four outcomes, <span class="gold">one per module</span></h2>
+  <div class="body">
+    <div class="numlist">
+      <div class="item"><span class="no">01</span><span class="tx"><strong>Forecast from first principles.</strong> Build a defensible monthly cost model from prompt shape and volume — including the three multipliers that break every naive forecast.</span></div>
+      <div class="item"><span class="no">02</span><span class="tx"><strong>Cut 30–50% without touching the product.</strong> Audit a prompt stack, restructure it for cache hits, right-size retrieval — with a quality gate that proves you didn't degrade the answer.</span></div>
+      <div class="item"><span class="no">03</span><span class="tx"><strong>Route work to the cheapest capable model.</strong> Design a tiered routing policy and know the honest savings range — from the 85% headline down to the ~30% a calibrated cascade delivers in production.</span></div>
+      <div class="item"><span class="no">04</span><span class="tx"><strong>Stand up the FinOps loop.</strong> Tag, attribute, cap and report using cost per completed task — the only unit that survives a CFO review of an agentic system.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== MODULE 1 ====================== -->
+
+<section class="slide divider" data-notes="Module 1: 48 min in the original 4-hour format; expanded with the notebook 01 challenge + break-fix in the one-day format.">
+  <span class="module-no">MODULE 1</span>
+  <h1>Your bill is not<br>a <span style="color:var(--gold-400)">price</span> problem</h1>
+  <p class="sub" style="font-size:24px">Token economics and cost forecasting — how a request becomes an invoice, and which three multipliers break every forecast you have ever written.</p>
+  <p class="mono" style="color:var(--gold-300);font-size:18px">3 LIVE DEMOS · 1 WORKED EXAMPLE · NOTEBOOK 01 + CHALLENGE + BREAK-FIX</p>
+</section>
+
+<section class="slide" data-notes="Five facts about BPE. Then the serialization tax. Punch: the cheapest token is the one you never had to send.">
+  <div class="kicker">Byte-pair encoding</div>
+  <h2>A token is not a word — <span class="gold">and that costs you money</span></h2>
+  <div class="body" style="flex-direction:row;display:grid;grid-template-columns:3fr 2fr;gap:30px;align-items:center">
+    <div class="numlist">
+      <div class="item"><span class="no">01</span><span class="tx"><strong>~4 characters, ~¾ of a word</strong> in English. A rule of thumb that breaks the moment your text stops looking like English prose.</span></div>
+      <div class="item"><span class="no">02</span><span class="tx"><strong>Common subwords get one token; rare ones shatter.</strong> SKUs, API field names, UUIDs and internal jargon fragment into 4–9 tokens each.</span></div>
+      <div class="item"><span class="no">03</span><span class="tx"><strong>Code, JSON and non-English text tokenize badly.</strong> Braces, quotes and repeated keys are billed at the same rate as meaning.</span></div>
+      <div class="item"><span class="no">04</span><span class="tx"><strong>Tokenizers differ between vendors.</strong> The same string produces different counts, so a $/1M comparison alone is incomplete.</span></div>
+      <div class="item"><span class="no">05</span><span class="tx"><strong>You pay for the form of your prompt, not its meaning.</strong> Token cost is a writing decision before it is a model decision.</span></div>
+    </div>
+    <div class="statbox">
+      <div class="head mono" style="color:var(--gold-400);font-size:14px;letter-spacing:.14em">THE SERIALIZATION TAX</div>
+      <div class="n">25–60%</div>
+      <div class="t">Typical token reduction from moving uniform tabular data out of verbose JSON into a compact row format (Markdown tables, CSV, TOON). Minified JSON alone saves ~25–30%. JSON stays right when the model must return or strictly parse structure.</div>
+    </div>
+  </div>
+  <div class="src">Rewrite before you optimise. The cheapest token is the one you never had to send because you phrased the request better.</div>
+</section>
+
+<section class="slide demo-slide" data-notes="Game version in the one-day format: Tokenizer Roulette with a leaderboard. Strings: a SKU, an emoji, a Japanese sentence, a JSON blob. Nearest guess wins a chocolate coin.">
+  <span class="demo-tag">DEMO · 6 MIN</span>
+  <h2>Tokenizer roulette 🎰</h2>
+  <p class="mono">tiktokenizer.vercel.app · platform.openai.com/tokenizer · 01_token_economics.ipynb</p>
+  <p class="sub">Run sheet: notebooks/DEMOS.md · Demo 1 — played as the opening game in the one-day format</p>
+</section>
+
+<section class="slide" data-notes="The billing model matured: input, output, reasoning. Verbosity is more expensive than intelligence.">
+  <div class="kicker">The billing model matured</div>
+  <h2>Three token types, <span class="gold">three different prices</span></h2>
+  <div class="body">
+    <div class="statrow">
+      <div class="statbox green">
+        <div class="head mono" style="color:var(--bill-green);font-size:13px;letter-spacing:.12em">INPUT · PREFILL</div>
+        <div class="n green">1×</div>
+        <div class="t">Your whole prompt, processed in parallel across tensor cores. Compute-bound, near-peak utilization — high throughput, low unit cost. <strong>The only cacheable category.</strong></div>
+      </div>
+      <div class="statbox">
+        <div class="head mono" style="color:var(--gold-400);font-size:13px;letter-spacing:.12em">OUTPUT · DECODE</div>
+        <div class="n">5–6×</div>
+        <div class="t">Generated sequentially — one full forward pass per token. Memory-bandwidth-bound; utilization collapses. <strong>Never cacheable.</strong> It is new every single time.</div>
+      </div>
+      <div class="statbox red">
+        <div class="head mono" style="color:var(--alarm-red);font-size:13px;letter-spacing:.12em">REASONING · HIDDEN</div>
+        <div class="n red">5–6×</div>
+        <div class="t">Internal thinking tokens you never see, billed at full output rates. <strong>A reasoning-effort setting is a pricing decision disguised as a quality setting.</strong></div>
+      </div>
+    </div>
+    <div class="punch">Verbosity is more expensive than intelligence. Cap output length, demand structured responses, set reasoning effort deliberately — the fastest cut on the expensive side of the ledger.</div>
+  </div>
+  <div class="src">Prefill/decode economics are hardware physics, not vendor pricing strategy. Reasoning-token billing per OpenAI and Anthropic published pricing, September 2026.</div>
+</section>
+
+<section class="slide demo-slide" data-notes="Show one token getting predicted. 5 minutes, no key needed.">
+  <span class="demo-tag">DEMO · 5 MIN</span>
+  <h2>Watch a token get predicted</h2>
+  <p class="mono">poloclub.github.io/transformer-explainer</p>
+  <p class="sub">Run sheet: notebooks/DEMOS.md · Demo 2</p>
+</section>
+
+<section class="slide" data-notes="A chatbot's cost is a line. An agent's cost is a loop. Every architecture decision in this course is really about how many times the same context gets paid for.">
+  <div class="kicker">Two shapes of consumption</div>
+  <h2>A chatbot's cost is a <span style="color:var(--bill-green)">line</span>. An agent's cost is a <span style="color:var(--alarm-red)">loop</span>.</h2>
+  <div class="body">
+    <svg viewBox="0 0 1100 320" width="100%" aria-label="Diagram: a chat makes one pass through the context; an agent re-reads the accumulated context at every step">
+      <text x="30" y="40" fill="#cfc9b4" font-size="20" font-weight="700">CHAT</text>
+      <rect x="110" y="20" width="200" height="34" rx="8" fill="#113a26" stroke="#175033"/>
+      <text x="210" y="43" fill="#f6f1e3" font-size="16" text-anchor="middle">context → answer</text>
+      <text x="340" y="43" fill="#7fd68a" font-size="16" font-family="monospace">paid once ✓</text>
+      <text x="30" y="120" fill="#cfc9b4" font-size="20" font-weight="700">AGENT</text>
+      <g font-size="14">
+        <rect x="110" y="96" width="120" height="34" rx="8" fill="#113a26" stroke="#f5c542"/><text x="170" y="118" fill="#f6f1e3" text-anchor="middle">step 1 · 3K in</text>
+        <rect x="250" y="96" width="140" height="34" rx="8" fill="#113a26" stroke="#f5c542"/><text x="320" y="118" fill="#f6f1e3" text-anchor="middle">step 2 · 6K in</text>
+        <rect x="410" y="96" width="160" height="34" rx="8" fill="#113a26" stroke="#f5c542"/><text x="490" y="118" fill="#f6f1e3" text-anchor="middle">step 3 · 9K in</text>
+        <rect x="590" y="96" width="180" height="34" rx="8" fill="#113a26" stroke="#f5c542"/><text x="680" y="118" fill="#f6f1e3" text-anchor="middle">step 4 · 12K in</text>
+        <rect x="790" y="96" width="200" height="34" rx="8" fill="#113a26" stroke="#ff8f7a"/><text x="890" y="118" fill="#f6f1e3" text-anchor="middle">step 5 · 15K in</text>
+      </g>
+      <text x="110" y="170" fill="#ff8f7a" font-size="16" font-family="monospace">every step re-reads everything before it → 45,000 input tokens for one question</text>
+      <g>
+        <rect x="110" y="210" width="33" height="26" rx="4" fill="#f5c542"/>
+        <rect x="148" y="210" width="66" height="26" rx="4" fill="#f5c542"/>
+        <rect x="219" y="210" width="99" height="26" rx="4" fill="#f5c542"/>
+        <rect x="323" y="210" width="132" height="26" rx="4" fill="#f5c542"/>
+        <rect x="460" y="210" width="165" height="26" rx="4" fill="#f5c542"/>
+        <text x="640" y="229" fill="#f6f1e3" font-size="15" font-family="monospace">input billed per step: 3K · 6K · 9K · 12K · 15K</text>
+      </g>
+    </svg>
+    <div class="punch">Every architecture decision in this course is really a decision about <strong>how many times the same context gets paid for</strong> — and whether you cache it.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="Memorise the ratios; look prices up the morning you need them. Then the four-tier vocabulary used all day. $262 vs $18,000 for the same product behaviour.">
+  <div class="kicker">Memorise ratios, look up prices</div>
+  <h2>Three ratios that <span class="gold">don't change when prices do</span></h2>
+  <div class="body">
+    <div class="statrow">
+      <div class="statbox"><div class="n">5–6×</div><div class="t">Generating a token costs more than reading one. Decode is sequential and memory-bound; prefill is parallel. Physics, not policy.</div></div>
+      <div class="statbox"><div class="n">50–97.5%</div><div class="t">off for cached input tokens, on every major provider — <strong>if the prefix is stable.</strong></div></div>
+      <div class="statbox"><div class="n">50%</div><div class="t">off, flat, for batch processing on every major provider — if you can tolerate the latency.</div></div>
+    </div>
+    <table style="margin-top:22px">
+      <tr><th>Tier</th><th>Input $/M</th><th class="num">Same support assistant · 1M req · 800 in / 200 out</th></tr>
+      <tr><td><strong>Floor</strong></td><td>$0.14–0.30</td><td class="num">$262 / month</td></tr>
+      <tr><td><strong>Volume</strong></td><td>$0.75–1.00</td><td class="num">$1,350 / month</td></tr>
+      <tr><td><strong>Near-frontier</strong></td><td>$2–5</td><td class="num">$3,600 / month</td></tr>
+      <tr><td><strong>Frontier</strong></td><td>$10–20</td><td class="num">$18,000 / month</td></tr>
+    </table>
+  </div>
+  <div class="src">Same product behaviour, same prompt, same volume. Model selection is the largest single line on the bill, and the cheapest decision to change. Computed from published rate cards, Sep 2026 — full rate card in the appendix.</div>
+</section>
+
+<section class="slide" data-notes="Cross a vendor's long-context threshold and the WHOLE request bills at the higher rate. Anthropic current gen bills flat. 'Just paste the whole export' is a pricing decision.">
+  <div class="kicker">Long context</div>
+  <h2>Two pricing shapes. <span class="gold">Know which one you are on.</span></h2>
+  <div class="body">
+    <div class="vs">
+      <div class="col bad">
+        <div class="head">Tiered — you pay a cliff</div>
+        <ul>
+          <li>GPT-6 Astra: $10 → <strong>$20</strong> in, $50 → <strong>$75</strong> out past the threshold</li>
+          <li>GPT-5.6 Terra and Gemini 3.1 Pro: $2 → <strong>$4</strong> in, $12 → <strong>$18</strong> out above 200K</li>
+          <li>Cross the threshold and the <strong>whole request</strong> bills at the higher rate — not only the excess. Evaluated per request.</li>
+        </ul>
+      </div>
+      <div class="col good">
+        <div class="head">Flat — no premium</div>
+        <ul>
+          <li>Anthropic's current generation (Opus 5, Sonnet 5, Fable 5) bills the full 1M-token window at standard rates</li>
+          <li>Caching and batch discounts apply across the whole window</li>
+          <li>Google's current Flash / Flash-Lite text models list a single standard rate across their windows — unlike Gemini Pro</li>
+        </ul>
+      </div>
+    </div>
+    <div class="punch">"Just paste the whole export" is a pricing decision. On a tiered vendor it can double what you pay per token; on a flat vendor it cannot.</div>
+  </div>
+  <div class="src">Data residency (inference_geo) applies a 1.1× multiplier to all token categories — budget for it. A circulated claim of a >200K premium on Claude Sonnet described the 4.x generation; current 1M-window models bill flat.</div>
+</section>
+
+<section class="slide" data-notes="Caching is not a feature flag — it is a prompt-ordering discipline. Pays for itself on the second call.">
+  <div class="kicker">Prompt caching</div>
+  <h2>Caching pays for itself <span class="gold">on the second call</span></h2>
+  <div class="body">
+    <p class="sub">The provider stores the computed state of your prompt's stable prefix. You then rent it back at a tenth of the price.</p>
+    <svg viewBox="0 0 1100 250" width="100%" aria-label="Bar chart: call 1 writes the cache at 1.25x input price; calls 2 and onward read it at about a tenth of the input price">
+      <text x="20" y="46" fill="#cfc9b4" font-size="16">call 1 · cache write</text>
+      <rect x="230" y="28" width="625" height="28" rx="4" fill="#f5c542"/>
+      <text x="868" y="48" fill="#f6f1e3" font-size="15" font-family="monospace">1.25× input (Anthropic) / 1× (OpenAI, Gemini)</text>
+      <text x="20" y="116" fill="#cfc9b4" font-size="16">call 2 · cache read</text>
+      <rect x="230" y="98" width="50" height="28" rx="4" fill="#7fd68a"/>
+      <text x="294" y="118" fill="#f6f1e3" font-size="15" font-family="monospace">~0.1× input — 90% off (97.5% on some models)</text>
+      <text x="20" y="186" fill="#cfc9b4" font-size="16">call N…</text>
+      <rect x="230" y="168" width="50" height="28" rx="4" fill="#7fd68a"/>
+      <text x="294" y="188" fill="#f6f1e3" font-size="15" font-family="monospace">same discount, every call, while the prefix stays byte-identical</text>
+      <text x="20" y="240" fill="#9aa58f" font-size="14">Derived from Anthropic, OpenAI and Google published cache pricing, September 2026. Costs shown at near-frontier rates.</text>
+    </svg>
+    <div class="punch">Caching is not a feature flag — it is a <strong>prompt-ordering discipline</strong>. Put everything that never changes at the top, set the breakpoint, and stop paying twice for it.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="Never forecast per token. Forecast per completed task, then multiply by volume — and publish a range.">
+  <div class="kicker">The forecast, worked end to end</div>
+  <h2>From the base equation to a number <span class="gold">you would defend</span></h2>
+  <div class="body">
+    <pre style="font-size:19px;line-height:1.8"><code>monthly cost = tasks/month
+             × (input_tokens × $in + output_tokens × $out)   <span style="color:#9aa58f"># per task, not per call</span>
+             × agentic multiplier        <span style="color:#ff8f7a"># 1× chat … 5–30× agent loops</span>
+             × (1 − cache_discount)      <span style="color:#7fd68a"># hit-rate × read-discount, input only</span>
+             × routing mix               <span style="color:#7fd68a"># share of traffic per tier × tier price</span></code></pre>
+    <div class="punch">Never forecast per token. Forecast <strong>per completed task</strong>, then multiply by task volume — and publish a range, because the multipliers are where the uncertainty lives.</div>
+  </div>
+  <div class="src">Built live in 01_token_economics.ipynb — scenarios A–D: chat → agent → cache → routing, with best/base/worst bands.</div>
+</section>
+
+<section class="slide" data-notes="62% of agent bills is context the model has already read. Input explodes; output barely moves. Agent cost is input cost → context engineering is Module 2.">
+  <div class="kicker">Where an agent's money actually goes</div>
+  <h2>One question: chat vs a five-step agent. <span style="color:var(--alarm-red)">28×</span> the cost.</h2>
+  <div class="body">
+    <div class="statrow two">
+      <div class="statbox red"><div class="n red">28×</div><div class="t">the cost of the same question, answered by an agent that re-reads its accumulated context at each of 5 steps: 3K + 6K + 9K + 12K + 15K = <strong>45,000 input tokens</strong> for one user-visible question.</div></div>
+      <div class="statbox"><div class="n">62%</div><div class="t">of total agent inference bills is context the model has <strong>already read before</strong>. Cache the stable 80% and you recover roughly two thirds — and are still 10× the chat cost.</div></div>
+    </div>
+    <div class="punch">Agent cost is input cost. Which means <strong>context engineering — not output tuning — is where agent bills are won.</strong> That is Module 2.</div>
+  </div>
+  <div class="src">Computed at near-frontier rates ($2 in / $10 out / $0.20 cache read). Stanford Digital Economy Lab (2025); Gartner (Mar 2026). The 28× is derived, not quoted.</div>
+</section>
+
+<section class="slide demo-slide" data-notes="Build the forecast model live in nb01, then hand over to the challenge: The CFO Ceiling.">
+  <span class="demo-tag">DEMO · 8 MIN</span>
+  <h2>Build the forecast model live</h2>
+  <p class="mono">01_token_economics.ipynb · artificialanalysis.ai · pricepertoken.com</p>
+  <p class="sub">Run sheet: notebooks/DEMOS.md · Demo 3 — then the room takes over: challenge "The CFO ceiling" + break-fix "The forecast that lies"</p>
+</section>
+
+<section class="slide" data-notes="ASK THE ROOM. Take two answers before advancing. Most people multiply by five and stop. The wrong answer is the teaching moment.">
+  <div class="kicker">Worked example · ask the room, then advance</div>
+  <h2>The CFO question 💼</h2>
+  <div class="body">
+    <div class="vs">
+      <div class="col">
+        <div class="head">What you know</div>
+        <ul>
+          <li>Customer support assistant, <strong>1,000,000 chats/month</strong></li>
+          <li>800 input tokens per call — system prompt, tool schemas, retrieved context</li>
+          <li>200 output tokens per call · no caching enabled yet</li>
+          <li>Volume-tier model at $0.75 in / $3.75 out</li>
+        </ul>
+      </div>
+      <div class="col good">
+        <div class="head">The question</div>
+        <p style="font-size:26px;color:var(--ink);font-weight:700;line-height:1.4">"What happens if adoption grows 5× and we go agentic next quarter?"</p>
+      </div>
+    </div>
+    <div class="punch">Before you advance: ask the room for a number. Most people multiply by five and stop there. The wrong answer is the teaching moment.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="The honest CFO answer is a range with a named trigger. $7K if conversational, $70–190K the quarter it goes agentic — and here is the cap I want before that happens.">
+  <div class="kicker">The CFO question, answered</div>
+  <h2>The base equation is easy. <span class="gold">The multipliers are the answer.</span></h2>
+  <div class="body">
+    <div class="statrow four">
+      <div class="statbox green"><div class="n green" style="font-size:44px">$1,350</div><div class="t"><strong>Today.</strong> 1M chats × (800 in + 200 out), volume tier. The number in the business case.</div></div>
+      <div class="statbox"><div class="n" style="font-size:44px">$6,750</div><div class="t"><strong>×5 adoption.</strong> The intuitive answer. Not wrong — incomplete.</div></div>
+      <div class="statbox red"><div class="n red" style="font-size:44px">$189,000</div><div class="t"><strong>×28 agentic.</strong> Five tool-calling steps re-reading accumulated context. Same feature. Same users.</div></div>
+      <div class="statbox"><div class="n" style="font-size:44px">$71,000</div><div class="t"><strong>With caching + routing.</strong> Prefix cache on the stable 80%, output capped, routine intents down-tier. Still 53× today.</div></div>
+    </div>
+    <div class="punch">Adoption was never the risk. The architecture change was. The honest answer is a range with a named trigger: <strong>"$7K if it stays conversational, $70K–190K the quarter it becomes agentic — and here is the cap I want in place before that happens."</strong></div>
+  </div>
+  <div class="src">Computed at volume-tier rates, September 2026, using the 28× agentic multiplier derived earlier in this module.</div>
+</section>
+
+<!-- ====================== MODULE 2 ====================== -->
+
+<section class="slide divider" data-notes="Module 2: anatomy of a real RAG/agent call, where tokens accumulate, and the levers that reduce them without sacrificing quality.">
+  <span class="module-no">MODULE 2</span>
+  <h1>You are paying for the<br><span style="color:var(--gold-400)">shape</span> of your context</h1>
+  <p class="sub" style="font-size:24px">First, the anatomy of a real RAG and agent call. Then where the tokens accumulate, and the levers that reduce them without sacrificing quality.</p>
+  <p class="mono" style="color:var(--gold-300);font-size:18px">2 LIVE DEMOS · 1 WORKED EXAMPLE · NOTEBOOKS 02–05 + CHALLENGES + BREAK-FIXES</p>
+</section>
+
+<section class="slide" data-notes="Audit before you optimise. The system prompt everyone tweaks is 5%. Tool schemas + retrieved context are 76%.">
+  <div class="kicker">Understand</div>
+  <h2>Where the tokens <span class="gold">actually are</span></h2>
+  <p class="sub">An illustrative enterprise RAG / agent call — 8,600 input tokens, component by component</p>
+  <div class="body">
+    <svg viewBox="0 0 1100 200" width="100%" aria-label="Stacked bar: system prompt 5%, tool schemas 29%, retrieved context 47%, history plus user message 19%">
+      <g>
+        <rect x="20"  y="40" width="52"  height="56" rx="4" fill="#8ec9e8"/>
+        <rect x="76"  y="40" width="305" height="56" rx="4" fill="#f5c542"/>
+        <rect x="385" y="40" width="496" height="56" rx="4" fill="#d9a520"/>
+        <rect x="885" y="40" width="200" height="56" rx="4" fill="#7fd68a"/>
+      </g>
+      <g font-size="15" fill="#f6f1e3">
+        <text x="20"  y="125">System prompt <tspan fill="#8ec9e8" font-weight="700">5%</tspan></text>
+        <text x="220" y="125">Tool schemas <tspan fill="#f5c542" font-weight="700">29%</tspan></text>
+        <text x="540" y="125">Retrieved context <tspan fill="#d9a520" font-weight="700">47%</tspan></text>
+        <text x="885" y="125">History + user msg <tspan fill="#7fd68a" font-weight="700">19%</tspan></text>
+      </g>
+      <text x="20" y="175" fill="#cfc9b4" font-size="17">Tool schemas + retrieved context = <tspan fill="#f5c542" font-weight="700">76%</tspan> of the input bill — and in many tool-calling implementations, <tspan fill="#f6f1e3">every enabled tool definition ships on every call</tspan>, relevant or not.</text>
+    </svg>
+    <div class="punch">Audit before you optimise. Print the token count of every component of one real production call before you change a single word.</div>
+  </div>
+  <div class="src">Representative enterprise RAG composition; consistent with published agent-trajectory breakdowns. The system prompt everyone optimizes first is 5% of this call.</div>
+</section>
+
+<section class="slide" data-notes="Two clocks: build time and query time. k is the largest per-query token line: 20×1000 raw vs 5×512 reranked = 20,000 vs 2,560 tokens.">
+  <div class="kicker">Understand</div>
+  <h2>What a RAG stack <span class="gold">actually charges you for</span></h2>
+  <p class="sub">Two clocks run: one at build time, one on every single question</p>
+  <div class="body">
+    <svg viewBox="0 0 1100 230" width="100%" aria-label="Pipeline: ingest-time costs (chunk, embed, store) then query-time costs (embed query, retrieve, rerank, assemble prompt, generate)">
+      <text x="20" y="30" fill="#8ec9e8" font-size="15" font-family="monospace">CLOCK 1 · AT INGEST</text>
+      <g font-size="15" fill="#f6f1e3">
+        <rect x="20" y="45" width="150" height="40" rx="8" fill="#113a26" stroke="#175033"/><text x="95" y="70" text-anchor="middle">chunk</text>
+        <rect x="190" y="45" width="150" height="40" rx="8" fill="#113a26" stroke="#175033"/><text x="265" y="70" text-anchor="middle">embed corpus</text>
+        <rect x="360" y="45" width="150" height="40" rx="8" fill="#113a26" stroke="#175033"/><text x="435" y="70" text-anchor="middle">store vectors</text>
+      </g>
+      <text x="20" y="130" fill="#f5c542" font-size="15" font-family="monospace">CLOCK 2 · EVERY QUERY</text>
+      <g font-size="15" fill="#f6f1e3">
+        <rect x="20" y="145" width="140" height="40" rx="8" fill="#113a26" stroke="#f5c542"/><text x="90" y="170" text-anchor="middle">embed query</text>
+        <rect x="180" y="145" width="140" height="40" rx="8" fill="#113a26" stroke="#f5c542"/><text x="250" y="170" text-anchor="middle">retrieve k</text>
+        <rect x="340" y="145" width="140" height="40" rx="8" fill="#113a26" stroke="#f5c542"/><text x="410" y="170" text-anchor="middle">rerank</text>
+        <rect x="500" y="145" width="170" height="40" rx="8" fill="#113a26" stroke="#f5c542"/><text x="585" y="170" text-anchor="middle">assemble prompt</text>
+        <rect x="690" y="145" width="170" height="40" rx="8" fill="#113a26" stroke="#ff8f7a" stroke-width="2.5"/><text x="775" y="170" text-anchor="middle">generate 💸</text>
+      </g>
+      <text x="20" y="220" fill="#cfc9b4" font-size="16">Only the last box is your generation-model inference cost. Everything to its left creates ingestion, retrieval, storage, embedding and reranking costs that must be forecast separately.</text>
+    </svg>
+    <div class="punch"><strong>k is the largest per-query token line.</strong> 20 × 1,000-token raw chunks → 5 × 512 reranked = 20,000 → 2,560 retrieved tokens. Whether quality holds must be proven on your eval set.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="Four hidden RAG costs: embedding at ingest, re-embedding, vector storage, reranking. Data prep can be 30-50% of build cost.">
+  <div class="kicker">Understand</div>
+  <h2>The RAG costs your token dashboard <span style="color:var(--alarm-red)">does not show</span></h2>
+  <div class="body">
+    <div class="statrow four">
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:12px">EMBEDDING AT INGEST · ONE-TIME</div><div class="t" style="margin-top:14px">One embedding call per chunk across the whole corpus. Cheap per call, large in aggregate — easy to underestimate by an order of magnitude.</div></div>
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:12px">RE-EMBEDDING · RECURRING</div><div class="t" style="margin-top:14px">Every document change re-embeds its chunks. Change the chunking strategy or embedding model and you re-embed <strong>everything</strong>.</div></div>
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:12px">VECTOR STORAGE · RECURRING</div><div class="t" style="margin-top:14px">Index + metadata create recurring serving costs. Stale vectors, duplicate versions and oversized embeddings quietly grow the footprint.</div></div>
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:12px">RERANKING · PER QUERY</div><div class="t" style="margin-top:14px">Adds per-query cost and latency — but may let you send fewer, more relevant chunks to the expensive generation model.</div></div>
+    </div>
+    <div class="punch">Put every one of these on the same forecast as the model call. A cost model that stops at the API is not a cost model.</div>
+  </div>
+  <div class="src">Cockroach Labs (2026); industry RAG cost analyses, 2026. Data preparation alone is estimated at 30–50% of RAG build cost — do not confuse it with monthly inference.</div>
+</section>
+
+<section class="slide quote" data-notes="This one sentence is the whole module — simultaneously the cost objective and the quality objective.">
+  <blockquote>Find the smallest possible set of high-signal tokens that maximize the likelihood of some desired outcome.</blockquote>
+  <div class="attrib">Anthropic, "Effective Context Engineering for AI Agents" — context as a finite attention budget, not a container to fill</div>
+  <div class="punch" style="margin-top:36px">This one sentence is the whole module. It is simultaneously the cost objective <strong>and</strong> the quality objective.</div>
+</section>
+
+<section class="slide" data-notes="Context rot: all 18 frontier models tested got worse as input grew. Paste-everything fails twice: costs more AND degrades the answer.">
+  <div class="kicker">Understand</div>
+  <h2>A bigger context window <span style="color:var(--alarm-red)">does not fix this</span></h2>
+  <div class="body">
+    <div class="statrow">
+      <div class="statbox red"><div class="n red">18 / 18</div><div class="t">frontier models tested got <strong>measurably worse</strong> as input length increased. Not some. Not most. All of them. Context rot happens before overflow — while there is still room, but the working context is too large, noisy, or badly organized.</div><div class="s">Chroma, "Context Rot" (2025)</div></div>
+      <div class="statbox"><div class="t" style="margin-top:0"><strong style="color:var(--ink)">So "paste everything" fails twice.</strong> It costs more per call and it degrades the answer. There is no version of this where you are buying quality with money. The trade-off curve bends down, and most teams never look for the bend.</div></div>
+      <div class="statbox green"><div class="t" style="margin-top:0"><strong style="color:var(--ink)">Good reduction improves both sides.</strong> Compaction, selective retrieval and isolation reduce cost while removing distractors — but quality must still be validated with evals.</div></div>
+    </div>
+    <div class="punch">The cost objective and the quality objective point the same way. That is unusual — and it is the strongest argument you have for doing this work.</div>
+  </div>
+  <div class="src">Chroma, "Context Rot" (2025), 18 frontier models; Anthropic, Effective Context Engineering for AI Agents (2026).</div>
+</section>
+
+<section class="slide" data-notes="Four techniques. None make the model cheaper — they make you stop buying the same tokens twice.">
+  <div class="kicker">Understand</div>
+  <h2>Four techniques for <span class="gold">controlling context growth</span></h2>
+  <div class="body">
+    <div class="statrow four">
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:13px">COMPACTION</div><div class="t" style="margin-top:12px">Summarize history as you approach the limit. Keep decisions, constraints, open items; discard redundant tool output.</div></div>
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:13px">STRUCTURED NOTE-TAKING</div><div class="t" style="margin-top:12px">Persist durable state outside the window — a NOTES file, a to-do list — and retrieve only what the next step needs.</div></div>
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:13px">JUST-IN-TIME RETRIEVAL</div><div class="t" style="margin-top:12px">Pass identifiers — paths, URLs, query handles — and load content at runtime instead of pre-loading the corpus into every call.</div></div>
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:13px">SUB-AGENT ISOLATION</div><div class="t" style="margin-top:12px">Delegate to agents with clean context windows; return only the result or compact summary the coordinator needs.</div></div>
+    </div>
+    <div class="punch">None of these make the model cheaper. They make you <strong>stop buying the same tokens twice.</strong></div>
+  </div>
+</section>
+
+<section class="slide" data-notes="Do the hand pass first: 20-40% off in an hour with no tooling. Algorithmic compression is situational and needs an eval set behind every claim.">
+  <div class="kicker">Shrink what you send</div>
+  <h2>Two ways to <span class="gold">compress a prompt</span></h2>
+  <div class="body">
+    <div class="vs">
+      <div class="col good">
+        <div class="head">By hand — do this first · expect 20–40% off</div>
+        <div class="numlist" style="gap:8px">
+          <div class="item"><span class="no" style="font-size:18px">01</span><span class="tx" style="font-size:16.5px"><strong>Dedupe repeated constraints</strong> — 5–15% of a mature prompt is one rule stated three times by three authors.</span></div>
+          <div class="item"><span class="no" style="font-size:18px">02</span><span class="tx" style="font-size:16.5px"><strong>Prose → concise structure</strong> where appropriate.</span></div>
+          <div class="item"><span class="no" style="font-size:18px">03</span><span class="tx" style="font-size:16.5px"><strong>Smallest few-shot set</strong> that clears the quality bar.</span></div>
+          <div class="item"><span class="no" style="font-size:18px">04</span><span class="tx" style="font-size:16.5px"><strong>Delete stale instructions</strong> — they cost tokens and degrade output. Free twice.</span></div>
+          <div class="item"><span class="no" style="font-size:18px">05</span><span class="tx" style="font-size:16.5px"><strong>Compact delimiters</strong>: <code>###</code> instead of <code>===== SECTION =====</code>.</span></div>
+        </div>
+      </div>
+      <div class="col">
+        <div class="head">Algorithmic — situational</div>
+        <table style="font-size:15px">
+          <tr><th>Tool</th><th>Result</th></tr>
+          <tr><td>Selective Context</td><td>~2× compression, minimal loss</td></tr>
+          <tr><td>LLMLingua</td><td>up to 20×, &lt;2% quality loss</td></tr>
+          <tr><td>LLMLingua-2</td><td>2–5×, up to 2.9× faster</td></tr>
+          <tr><td>LongLLMLingua</td><td>~4×, <strong style="color:var(--bill-green)">+21.4% accuracy</strong></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="punch">LongLLMLingua made the answers <strong>better</strong>, not just cheaper — removing distractors is a quality intervention. But every compression claim still needs a fixed evaluation set behind it.</div>
+  </div>
+  <div class="src">Microsoft Research: LLMLingua (EMNLP 2023), LLMLingua-2 (ACL 2024), LongLLMLingua.</div>
+</section>
+
+<section class="slide" data-notes="The boundary matters more than the technique. A dropped digit is not a quality regression — it is an incident.">
+  <div class="kicker">Shrink what you send</div>
+  <h2>Compress this. <span style="color:var(--alarm-red)">Never compress that.</span></h2>
+  <div class="body">
+    <div class="statrow">
+      <div class="statbox green">
+        <div class="head mono" style="color:var(--bill-green);font-size:13px">SAFE TO COMPRESS</div>
+        <div class="t" style="margin-top:12px">Verbose instructions, retrieved prose, background documents, history, transcripts, policy text. High redundancy; meaning survives paraphrase.<br><br><em>"Would a careful human summary preserve everything that matters?"</em></div>
+        <div class="s mono">4,000 TOKENS OF POLICY PROSE → 1,200</div>
+      </div>
+      <div class="statbox">
+        <div class="head mono" style="color:var(--gold-400);font-size:13px">COMPRESS, THEN RE-EVALUATE</div>
+        <div class="t" style="margin-top:12px">Few-shot examples, tool descriptions, output specs, reasoning chains. The format itself carries meaning — always re-run the eval set.<br><br><em>"Does the model rely on the exact structure, or only the content?"</em></div>
+        <div class="s mono">8 FEW-SHOT EXAMPLES → 2 + AN EXPLICIT RUBRIC</div>
+      </div>
+      <div class="statbox red">
+        <div class="head mono" style="color:var(--alarm-red);font-size:13px">NEVER COMPRESS</div>
+        <div class="t" style="margin-top:12px">Code, numbers, invoices, identifiers, dates, legal citations, contractual language — anything you assert as fact. <strong>A dropped digit is not a quality regression. It is an incident.</strong><br><br><em>"If one token were silently altered, would anyone notice before the customer did?"</em></div>
+        <div class="s mono">AN INVOICE LINE, A CASE ID, A CONTRACT CLAUSE</div>
+      </div>
+    </div>
+    <div class="punch">Compression is a <strong>per-component</strong> decision, never a per-request one. Split the prompt, compress the safe parts, leave the rest byte-exact.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="Complexity does not guarantee better RAG. Recursive splitting with zero model calls beat every more expensive alternative. Semantic chunking won the wrong metric.">
+  <div class="kicker">Shrink what you send</div>
+  <h2>Chunking is a <span class="gold">cost decision</span>, not just a quality decision</h2>
+  <div class="body">
+    <table style="font-size:16px">
+      <tr><th>Strategy</th><th>End-to-end accuracy</th><th>Retrieval recall</th><th>Model calls at ingest</th><th>Verdict</th></tr>
+      <tr><td>Recursive character splitting</td><td><strong style="color:var(--bill-green)">69% — best</strong></td><td>Strong</td><td>Zero</td><td><strong>Start here</strong></td></tr>
+      <tr><td>Fixed-size (512 tokens)</td><td>67%</td><td>Strong</td><td>Zero</td><td>Fine fallback</td></tr>
+      <tr><td>Page-level</td><td>64.8%</td><td>Moderate</td><td>Zero</td><td>Paginated financial PDFs</td></tr>
+      <tr><td>Semantic chunking</td><td><span style="color:var(--alarm-red)">54%</span></td><td><strong>91.9% — highest</strong></td><td>Embedding calls</td><td>Wins the wrong metric</td></tr>
+      <tr><td>LLM-based / agentic</td><td>Varies</td><td>Varies</td><td>1 call per chunk</td><td>High-value corpora only</td></tr>
+    </table>
+    <div class="punch">Semantic chunking lost the answer (fragments averaged 43 tokens) and runs ~14× slower (0.33 vs 4.82 MB/s). Overlap is a tunable, not a default. Best starting config: <strong>512 tokens, recursive, 50–100 overlap.</strong></div>
+  </div>
+  <div class="src">FloTorch 2026 (50 papers, 905,746 tokens); Chonkie throughput benchmarks; Weaviate reports up to 9% recall gap between best and worst chunking on the same corpus; a Jan 2026 systematic analysis found overlap added no measurable benefit in its setup.</div>
+</section>
+
+<section class="slide" data-notes="Long context beat RAG by 7.7 points and cost 26x per query. Cheap insurance in safety-critical work, indefensible in a routine FAQ. Business decision with a number attached.">
+  <div class="kicker">The token tax of being right</div>
+  <h2>Long context won — <span style="color:var(--alarm-red)">and cost 26× as much</span></h2>
+  <p class="sub">972 answers · 3 machines · expert-validated manufacturing-safety benchmark</p>
+  <div class="body">
+    <div class="statrow">
+      <div class="statbox green"><div class="n green">73.1%</div><div class="t">Long-context prompting accuracy</div></div>
+      <div class="statbox"><div class="n">65.4%</div><div class="t">Semantic RAG accuracy</div></div>
+      <div class="statbox red"><div class="n red">26×</div><div class="t">per-query token cost for those +7.7 accuracy points</div></div>
+    </div>
+    <div class="punch">7.7 points is cheap insurance in a safety-critical workflow and indefensible in a routine internal FAQ. Frame it as an accuracy–cost frontier and require every use case to state where it sits, and why.</div>
+  </div>
+  <div class="src">"The Token Tax of Epistemic Accuracy," arXiv:2606.20898 (2026).</div>
+</section>
+
+<section class="slide" data-notes="Three different things people call caching. They intercept different traffic and fail differently — stack all of them. Teams routinely implement one and claim all three.">
+  <div class="kicker">Stop re-sending</div>
+  <h2>Three different things people call <span class="gold">"caching"</span></h2>
+  <div class="body">
+    <div class="statrow four">
+      <div class="statbox green"><div class="head mono" style="color:var(--bill-green);font-size:13px">L1 · EXACT-MATCH &lt;1ms</div><div class="t" style="margin-top:12px">Byte-identical query returns a stored response. Redis or a dict. <strong>Saves 100% of the call.</strong> Modest hit rate, nearly free, impossible to get wrong.</div></div>
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:13px">L2 · SEMANTIC 3–10ms</div><div class="t" style="margin-top:12px">Embeds the query; returns a stored answer above a similarity threshold (0.88–0.95). Saves 100% on a hit; published hit rates 61.6–68.8%. <strong style="color:var(--alarm-red)">Has a real failure mode.</strong></div></div>
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:13px">L3 · PREFIX · PROVIDER-SIDE</div><div class="t" style="margin-top:12px">Provider reuses KV state for an identical prefix. 90–98% off cached input. <strong>Does not skip the call</strong> — it makes the input portion nearly free. Needs prefix stability.</div></div>
+      <div class="statbox red"><div class="head mono" style="color:var(--alarm-red);font-size:13px">L4 · THE MODEL CALL 500–2000ms</div><div class="t" style="margin-top:12px">Full price, full latency. Everything above exists to reduce how often you land here. Instrument hit rate at every layer separately.</div></div>
+    </div>
+    <div class="punch">L1 and L2 skip the call entirely; L3 only discounts input. They are complements, not alternatives — and teams routinely implement one and claim the benefits of all three.</div>
+  </div>
+  <div class="src">GPT Semantic Cache, arXiv:2411.05276. Provider cache-read discounts per Anthropic, OpenAI, Google, DeepSeek docs, September 2026.</div>
+</section>
+
+<section class="slide" data-notes="L3's prerequisite: prefix order. Timestamp on line two = full price on every call, forever, silently.">
+  <div class="kicker">Stop re-sending</div>
+  <h2>Put the stable part <span class="gold">first</span>, or pay full price on every call</h2>
+  <div class="body">
+    <div class="vs">
+      <div class="col bad">
+        <div class="head">Cache miss / rebuild</div>
+        <ul>
+          <li>Session <strong>timestamp</strong> injected at the top of the system prompt</li>
+          <li>User ID or tenant name interpolated into the opening instruction</li>
+          <li>Tool schemas re-serialized in <strong>non-deterministic key order</strong></li>
+          <li>Retrieved chunks placed <em>before</em> the static policy block</li>
+        </ul>
+        <p class="small" style="color:var(--ink-3)">Dynamic content changes too early in the prefix → reusable state can't match → those tokens re-bill at the uncached rate. Nothing errors.</p>
+      </div>
+      <div class="col good">
+        <div class="head">Cache hit</div>
+        <ul>
+          <li>Static first, fixed order: system prompt → tool schemas → stable policy and reference</li>
+          <li>Then the dynamic tail: retrieved context → history → user message</li>
+          <li><strong>Deterministic serialization</strong> for anything machine-generated</li>
+          <li>Cache breakpoint set at the end of the stable block</li>
+        </ul>
+      </div>
+    </div>
+    <div class="punch">The lesson is universal; the multiplier is not. <strong>Prefix order determines whether caching can work at all.</strong> The exact discount depends on the provider and model.</div>
+  </div>
+</section>
+
+<section class="slide demo-slide" data-notes="nb02 live: cold write, hit, the invalidation trap, running cost ledger. Then the room: challenge 'Ninety percent, or bust' + break-fix 'The cache that never hits'.">
+  <span class="demo-tag">DEMO · 8 MIN</span>
+  <h2>Cache hit, cache miss, invalidation trap</h2>
+  <p class="mono">02_prompt_caching.ipynb · live API key · prints a running cost ledger</p>
+  <p class="sub">Run sheet: notebooks/DEMOS.md · Demo 4 — then challenge "Ninety percent, or bust" + break-fix "The cache that never hits"</p>
+</section>
+
+<section class="slide" data-notes="L2 is the only layer that can return a confidently wrong answer, silently. Cancel the order vs cancel the standing order. Hit rate without false-hit rate is a savings claim with the risk removed.">
+  <div class="kicker">Stop re-sending</div>
+  <h2>The failure mode <span style="color:var(--alarm-red)">nobody demos</span></h2>
+  <div class="body">
+    <div class="statrow">
+      <div class="statbox red">
+        <div class="head mono" style="color:var(--alarm-red);font-size:13px">THE FAILURE</div>
+        <div class="t" style="margin-top:12px"><span class="mono" style="color:var(--ink)">"Cancel the order."</span><br>vs<br><span class="mono" style="color:var(--ink)">"Cancel the <strong>standing</strong> order."</span><br><br>Cosine similarity: very high. Correct actions: <strong>opposite</strong> — and one is irreversible. High-risk for semantic caching: personalized, account-specific, legal, medical, financial, transactional answers.</div>
+      </div>
+      <div class="statbox">
+        <div class="head mono" style="color:var(--gold-400);font-size:13px">HOW TO CONTAIN IT</div>
+        <div class="t" style="margin-top:12px">Stricter thresholds — or bypass — for high-risk intents. <strong>Namespace per tenant, per user, per entitlement.</strong> TTL matched to how fast the truth changes. Log every hit with its similarity score.</div>
+        <div class="s mono">ISOLATE BY TENANT · TTL BY FRESHNESS · THRESHOLD BY RISK</div>
+      </div>
+      <div class="statbox">
+        <div class="head mono" style="color:var(--gold-400);font-size:13px">HOW TO REPORT IT HONESTLY</div>
+        <div class="t" style="margin-top:12px">Hit rate alone rewards unsafe caching — you can drive it to 90% by lowering the threshold and quietly serving wrong answers. <strong>Track hit rate and false-hit rate as a pair, always.</strong></div>
+        <div class="s mono">HIT RATE + FALSE-HIT RATE + SAMPLED REVIEW, SAME DASHBOARD</div>
+      </div>
+    </div>
+    <div class="punch red">A cache hit rate reported without a false-hit rate is a savings claim with the risk removed from the page. Never accept one without the other.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="Do this arithmetic out loud before someone does it for you. 90% off input × input share of bill × hit rate ≈ 30% off the total. Same discipline for the 85% routing headline.">
+  <div class="kicker">Stop re-sending</div>
+  <h2>A 90% discount is <span style="color:var(--alarm-red)">not a 90% saving</span></h2>
+  <div class="body">
+    <div class="statrow two">
+      <div class="statbox green"><div class="n green">~30%</div><div class="t">realistic total-bill reduction from prefix caching alone — at a realistic 80% hit rate, on a typical workload. <strong>An excellent return for one hour of work. It is just not ninety.</strong></div></div>
+      <div class="statbox"><div class="t" style="margin-top:0">The headline is real: cache reads are 90% off <em>input</em>. But caching touches only the input side — and output is 5–6× the price of input.<br><br>Same discipline, every number: <strong>85% routing savings</strong> is a benchmark result on a wide model spread. A calibrated production cascade returned <strong>~31%</strong>. Budget for the second number; celebrate the first.</div></div>
+    </div>
+    <div class="punch">Quote savings against the <strong>total bill</strong>, never against the line item you optimised. That is the difference between a FinOps report and a vendor pitch.</div>
+  </div>
+  <div class="src">Derived from published cache-read discounts and the 5–6× output/input ratio; consistent with reported production outcomes of 40–80% on cacheable traffic.</div>
+</section>
+
+<section class="slide demo-slide" data-notes="nb03 compression + eval, nb04 k sweep, nb05 semantic cache false hits. Then challenges: Budget 150 tokens / Cheapest correct k / Tune the dial.">
+  <span class="demo-tag">DEMO · 10 MIN</span>
+  <h2>Cut the bill, prove the quality held</h2>
+  <p class="mono">03_context_compression.ipynb · 04_rag_cost.ipynb · 05_semantic_cache.ipynb</p>
+  <p class="sub">Run sheet: notebooks/DEMOS.md · Demo 5 — then the Module 2 challenges and break-fixes</p>
+</section>
+
+<section class="slide" data-notes="ASK THE ROOM: which single change saves the most? Most rooms say compress the system prompt — the smallest line on the slide.">
+  <div class="kicker">Worked example · ask the room, then advance</div>
+  <h2>Prompt surgery 🔪</h2>
+  <div class="body">
+    <div class="vs">
+      <div class="col">
+        <div class="head">What you know — 8,600 tokens/call · 400K calls/mo · near-frontier</div>
+        <ul>
+          <li>500-token system prompt with <strong>three duplicated policy statements</strong></li>
+          <li>2,500 tokens of tool schemas — <strong>two tools nobody has called in six months</strong></li>
+          <li>4,000 tokens of retrieved context — top-20 chunks, unreranked</li>
+          <li>1,500 tokens of verbatim conversation history</li>
+          <li>A session timestamp on line two. No output length limit.</li>
+        </ul>
+      </div>
+      <div class="col good">
+        <div class="head">The question</div>
+        <p style="font-size:26px;color:var(--ink);font-weight:700;line-height:1.4">Which single change saves the most?</p>
+        <p class="small" style="color:var(--ink-3)">Most rooms say "compress the system prompt." It is the smallest line on the slide.</p>
+      </div>
+    </div>
+    <div class="punch">Take two answers from the room before you advance. The wrong answer is the teaching moment.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="8,600 → 5,010 tokens, 5,500 now cacheable. ~$6,900/mo → ~$1,600 — 77% with no product change. The highest-leverage change saved zero tokens.">
+  <div class="kicker">Prompt surgery, answered</div>
+  <h2>Four changes, in descending order of <span class="gold">what they return</span></h2>
+  <div class="body">
+    <div class="statrow four">
+      <div class="statbox green"><div class="n green" style="font-size:40px">−1,200</div><div class="t"><strong>Delete 2 dead tools.</strong> Tokens per call, zero risk, ten minutes of work. Nobody has called them since March.</div></div>
+      <div class="statbox green"><div class="n green" style="font-size:40px">−1,440</div><div class="t"><strong>Rerank, then k=5×512.</strong> Top-20 raw becomes five reranked chunks. Groundedness holds; the eval set proves it.</div></div>
+      <div class="statbox"><div class="n" style="font-size:40px">−0</div><div class="t"><strong>Move the timestamp.</strong> Saves no tokens at all — and unlocks a cache read on 5,500 of them, every call from the second onward.</div></div>
+      <div class="statbox"><div class="n" style="font-size:40px">−950</div><div class="t"><strong>Trim prompt + history.</strong> The work everyone starts with. Real, worth doing, smallest of the four.</div></div>
+    </div>
+    <div class="punch">8,600 → 5,010 tokens, with 5,500 of what remains now cacheable. <strong>~$6,900/month → ~$1,600 — a 77% cut with no product change.</strong> The largest line was two forgotten tool schemas; the highest-leverage change saved no tokens at all.</div>
+  </div>
+  <div class="src">Computed at near-frontier rates, September 2026. Run the fixed eval set before and after — a saving you cannot prove is a regression you have not found yet.</div>
+</section>
+
+<!-- ====================== MODULE 3 ====================== -->
+
+<section class="slide divider" data-notes="Module 3: tiers, routing, the honest savings range, and the unit that decides whether a cheaper model was cheaper.">
+  <span class="module-no">MODULE 3</span>
+  <h1>The biggest line on your bill<br>is a <span style="color:var(--gold-400)">dropdown</span></h1>
+  <p class="sub" style="font-size:24px">Model tiers, what routing actually is, what it actually returns, and the unit that decides whether a cheaper model was cheaper.</p>
+  <p class="mono" style="color:var(--gold-300);font-size:18px">1 LIVE BUILD · 1 REFRAME · NOTEBOOKS 06 + 08 + CHALLENGES + BREAK-FIXES</p>
+</section>
+
+<section class="slide" data-notes="How every over-provisioned stack gets built: one reasonable decision at a time. The audit takes a week; the savings are permanent.">
+  <div class="kicker">How it happens</div>
+  <h2>Six months later, the frontier model is answering <span class="gold">"is this email urgent?"</span></h2>
+  <div class="body">
+    <div class="numlist">
+      <div class="item"><span class="no">W1</span><span class="tx"><strong>Week 1:</strong> a team picks the best available model for their first AI feature. It works.</span></div>
+      <div class="item"><span class="no">M2</span><span class="tx"><strong>Month 2:</strong> they ship three more features on the same model. Nobody asks whether every query needs it.</span></div>
+      <div class="item"><span class="no">M6</span><span class="tx"><strong>Month 6:</strong> 80% of the inference budget goes to a frontier model doing classification, summarisation and yes/no triage.</span></div>
+      <div class="item"><span class="no">M7</span><span class="tx"><strong>Month 7:</strong> the invoice arrives. The architecture is already built, and the choice is no longer cheap to make.</span></div>
+    </div>
+    <div class="statrow two" style="margin-top:22px">
+      <div class="statbox green"><div class="n green" style="font-size:40px">$40K → $24K</div><div class="t">monthly API spend for one team that audited usage and routed simpler subtasks to cheaper models — no product change.</div></div>
+      <div class="statbox"><div class="t" style="margin-top:0">Teams that pull thirty days of calls and sort by real complexity typically find <strong>60–70% of token volume routed to an overqualified model.</strong> The audit takes about a week. The savings are permanent.</div></div>
+    </div>
+  </div>
+  <div class="src">Analysis of 2.4B enterprise API calls (2026); practitioner reports, 2026. The discipline of knowing when NOT to call the model is becoming as important as knowing how to prompt it.</div>
+</section>
+
+<section class="slide" data-notes="Stop asking which model is best. Ask: what is the cheapest tier that clears the bar. Route on task class, risk, latency, sensitivity — never input length alone.">
+  <div class="kicker">The vocabulary</div>
+  <h2>Four tiers, <span class="gold">not two vendors</span></h2>
+  <div class="body">
+    <div class="statrow four">
+      <div class="statbox"><div class="n" style="font-size:34px">$ Floor</div><div class="t"><span class="mono" style="color:var(--gold-300)">$0.14–0.30 in</span><br>Classification, entity extraction, intent routing, reformatting, tool-argument shaping. <em>If an eval can score it automatically, it probably belongs here.</em></div></div>
+      <div class="statbox"><div class="n" style="font-size:34px">$$ Volume</div><div class="t"><span class="mono" style="color:var(--gold-300)">$0.75–1.00 in</span><br>Summarisation, structured processing, routine grounded Q&amp;A, first drafts. <em>The workhorse. It should carry most production traffic — and rarely does.</em></div></div>
+      <div class="statbox"><div class="n" style="font-size:34px">$$$ Near-frontier</div><div class="t"><span class="mono" style="color:var(--gold-300)">$2–5 in</span><br>Multi-step reasoning, code generation, grounded analysis, ambiguous customer-facing replies. <em>The current default for most teams — which is precisely the problem.</em></div></div>
+      <div class="statbox"><div class="n" style="font-size:34px">$$$$ Frontier</div><div class="t"><span class="mono" style="color:var(--gold-300)">$10–20 in</span><br>Novel reasoning, high-stakes synthesis, long unattended agent runs where an error is expensive. <em>Justified far less often than it is used — but genuinely justified sometimes.</em></div></div>
+    </div>
+    <div class="punch">Route on <strong>task class, risk, latency budget and data sensitivity</strong> — never on input length alone, which is the naive implementation everyone builds first.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="The router is not a model upgrade; it is a dispatcher. The traffic mix is the number finance should ask for monthly.">
+  <div class="kicker">What routing actually is</div>
+  <h2>One cheap question, <span class="gold">asked before the expensive one</span></h2>
+  <div class="body">
+    <svg viewBox="0 0 1100 300" width="100%" aria-label="Diagram: requests flow to a small classifier which dispatches to floor, volume, near-frontier or frontier models">
+      <rect x="20" y="115" width="180" height="60" rx="10" fill="#113a26" stroke="#175033"/>
+      <text x="110" y="150" fill="#f6f1e3" font-size="17" text-anchor="middle">request</text>
+      <path d="M200 145 H 300" stroke="#f5c542" stroke-width="3" marker-end="url(#arr)"/>
+      <rect x="300" y="100" width="220" height="90" rx="10" fill="#0e3321" stroke="#f5c542" stroke-width="2.5"/>
+      <text x="410" y="138" fill="#f5c542" font-size="18" text-anchor="middle" font-weight="700">router</text>
+      <text x="410" y="165" fill="#cfc9b4" font-size="14" text-anchor="middle">floor-tier classifier · ~$0.0001</text>
+      <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#f5c542"/></marker></defs>
+      <g font-size="16">
+        <path d="M520 118 C 620 60, 680 60, 760 60" stroke="#7fd68a" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+        <rect x="770" y="38" width="290" height="44" rx="8" fill="#113a26" stroke="#7fd68a"/><text x="915" y="66" fill="#f6f1e3" text-anchor="middle">floor · 40% of traffic · ~2% of cost</text>
+        <path d="M520 135 C 620 120, 680 120, 760 120" stroke="#7fd68a" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+        <rect x="770" y="100" width="290" height="44" rx="8" fill="#113a26" stroke="#7fd68a"/><text x="915" y="128" fill="#f6f1e3" text-anchor="middle">volume · 35% · ~13%</text>
+        <path d="M520 160 C 620 180, 680 180, 760 180" stroke="#f5c542" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+        <rect x="770" y="162" width="290" height="44" rx="8" fill="#113a26" stroke="#f5c542"/><text x="915" y="190" fill="#f6f1e3" text-anchor="middle">near-frontier · 20% · ~35%</text>
+        <path d="M520 178 C 620 240, 680 240, 760 240" stroke="#ff8f7a" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+        <rect x="770" y="224" width="290" height="44" rx="8" fill="#113a26" stroke="#ff8f7a"/><text x="915" y="252" fill="#f6f1e3" text-anchor="middle">frontier · 5% · ~50%</text>
+      </g>
+      <text x="20" y="290" fill="#9aa58f" font-size="13.5">Traffic mix shown is illustrative — the point is that the mix, not the model list, is the managed number.</text>
+    </svg>
+    <div class="punch">The router is not a model upgrade. It is a <strong>dispatcher</strong> — and the traffic mix it produces is the number your finance team should be asking you for every month.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="Decide-first vs cascade. Both fail the same way: nobody owns the routing policy. Give it an owner and an eval harness in the same PR.">
+  <div class="kicker">Two ways to build it</div>
+  <h2>Decide before the call, or <span class="gold">try cheap first and escalate</span></h2>
+  <div class="body">
+    <div class="vs">
+      <div class="col">
+        <div class="head">Decide-first (classifier routing)</div>
+        <ul>
+          <li>A small model (or rules) classifies the request, then dispatches once</li>
+          <li>One model call per request — predictable latency</li>
+          <li>Risk: misclassification sends hard tasks to weak models — needs a calibration set</li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="head">Cascade (try cheap, escalate on low confidence)</div>
+        <ul>
+          <li>Cheap model answers; a confidence check escalates the hard ones</li>
+          <li>Pays twice on escalated traffic — wins only if escalation is rare</li>
+          <li>Risk: self-reported confidence is a weak escalation signal — calibrate it</li>
+        </ul>
+      </div>
+    </div>
+    <div class="punch">Both fail the same way in the end: <strong>nobody owns the routing policy.</strong> Give it an owner and an eval harness in the same pull request as the router itself.</div>
+  </div>
+  <div class="src">Cursor Router, OpenRouter AutoRouter, Databricks Unity AI Gateway Smart Routing, Claude's Advisor tool, Cognition's Devin Fusion (2026).</div>
+</section>
+
+<section class="slide" data-notes="The most important slide in the module: benchmarks 50-98%, production ~30% with a confidence interval. Budget for the second number, celebrate the first.">
+  <div class="kicker">The number to budget with, and the number to celebrate</div>
+  <h2>Benchmarks say <span class="gold">85–98%</span>. Production says <span style="color:var(--bill-green)">~30%</span>.</h2>
+  <div class="body">
+    <table style="font-size:15.5px">
+      <tr><th>Source</th><th>What it is</th><th>Reported result</th><th>Setting</th></tr>
+      <tr><td>FrugalGPT (Stanford, 2023)</td><td>The origin paper for model cascades</td><td>50–98% cost reduction at matched quality</td><td>Benchmark</td></tr>
+      <tr><td>RouteLLM (LMSYS / Berkeley)</td><td>Learned routing framework — the brain, not a gateway</td><td>~85% cost cut at 95% of GPT-4 quality</td><td>Benchmark (MT-Bench)</td></tr>
+      <tr><td>RouterArena (ICLR 2026)</td><td>Open leaderboard — standardised datasets and metrics</td><td>Like-for-like router comparison</td><td>Benchmark platform</td></tr>
+      <tr><td>OrcaRouter (May 2026)</td><td>Contextual bandit, adapts from deployment feedback</td><td>75.5% accuracy at $1.00 / 1,000 queries</td><td><strong>Production-oriented</strong></td></tr>
+      <tr><td>Databricks Smart Router (2026)</td><td>Request-level routing in an internal gateway</td><td>&gt;30% average task-cost reduction at matched quality</td><td><strong style="color:var(--bill-green)">Production — internal</strong></td></tr>
+      <tr><td>UCCI (2026)</td><td>Calibrated token-level uncertainty sets the escalation threshold</td><td><strong style="color:var(--bill-green)">31% reduction (95% CI 27–35%) at micro-F1 0.91</strong></td><td><strong style="color:var(--bill-green)">Production — 75,000 queries</strong></td></tr>
+    </table>
+    <div class="punch">Benchmarks with wide model spreads produce 85–98%. Real production workloads produce <strong>about 30%, with a confidence interval.</strong> Budget for the second number and celebrate the first.</div>
+  </div>
+  <div class="src">FrugalGPT; RouteLLM; RouterArena ICLR 2026; OrcaRouter arXiv:2605.30736; UCCI arXiv:2605.18796; Databricks, Managing AI Coding Costs at Scale (2026).</div>
+</section>
+
+<section class="slide" data-notes="A router decides WHICH model. A gateway is WHERE you enforce budgets, keys, observability. Most teams need both; they are not the same product.">
+  <div class="kicker">What you would actually deploy in 2026</div>
+  <h2>A router <span class="gold">decides</span>. A gateway <span class="gold">enforces</span>.</h2>
+  <div class="body">
+    <div class="statrow">
+      <div class="statbox green"><div class="head mono" style="color:var(--bill-green);font-size:13px">LITELLM · OPEN SOURCE, SELF-HOSTED</div><div class="t" style="margin-top:12px">OpenAI-compatible proxy across 100+ providers. Virtual keys, spend tracking, budgets, caching. <strong>The default when you want control on your own infrastructure.</strong> (Notebook 08.)</div></div>
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:13px">OPENROUTER · HOSTED, ZERO-OPS</div><div class="t" style="margin-top:12px">One key and one endpoint in front of 500+ models, consolidated billing. The fastest way to stop managing provider accounts.</div></div>
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:13px">PORTKEY · OPEN CORE + ENTERPRISE</div><div class="t" style="margin-top:12px">Conditional routing, fallbacks, semantic caching, guardrails — observability as a first-class feature.</div></div>
+    </div>
+    <div class="statrow" style="margin-top:16px">
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:13px">WEAVE ROUTER · CODING HARNESSES</div><div class="t" style="margin-top:12px">Per-action model selection for coding agents, scored against code quality and token cost.</div></div>
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:13px">INWORLD ROUTER · REAL-TIME / VOICE</div><div class="t" style="margin-top:12px">Conditional routing and traffic splitting for latency-critical applications, speech built in.</div></div>
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:13px">ROUTELLM · RESEARCH FRAMEWORK</div><div class="t" style="margin-top:12px">Not a gateway — a framework for training and evaluating learned routers. The brain, not the control plane.</div></div>
+    </div>
+    <div class="punch">Two cautions: vendor-published savings are marketing until you reproduce them on your own traffic — and a gateway is a new dependency in the request path, so it needs the same reliability review as any other.</div>
+  </div>
+  <div class="src">Product capabilities verified September 2026. Routing research results are on the previous slide; the two are not interchangeable.</div>
+</section>
+
+<section class="slide demo-slide" data-notes="15-min live build in nb06 with the calibration step and the quality gate. Then: challenge 'Find the flip point' + break-fix 'The router that promotes everyone'. nb08 covers the gateway half.">
+  <span class="demo-tag">LIVE BUILD · 15 MIN</span>
+  <h2>Build a three-tier router live</h2>
+  <p class="mono">06_routing_cascade.ipynb · live keys for at least two tiers · includes the calibration step and the quality gate</p>
+  <p class="sub">Run sheet: notebooks/DEMOS.md · Demo 6 — then "Find the flip point" + "The router that promotes everyone"; 08_litellm_gateway.ipynb covers the gateway half</p>
+</section>
+
+<section class="slide" data-notes="You do not buy tokens. You buy completed tasks — and you pay for the ones that fail too. Divide by the success rate, always. The third term nobody puts in the spreadsheet: cleanup.">
+  <div class="kicker">The reframe</div>
+  <h2>Cost per token is <span style="color:var(--alarm-red)">the wrong unit</span></h2>
+  <div class="body">
+    <pre style="font-size:22px;line-height:1.7"><code>cost per completed task = (attempt cost × attempts) <span style="color:#f5c542">÷ success rate</span>
+                        + (failure rate × <span style="color:#ff8f7a">cleanup cost</span>)</code></pre>
+    <div class="numlist" style="margin-top:18px">
+      <div class="item"><span class="no">1</span><span class="tx"><strong>What the attempt cost</strong> — billed tokens across the entire trajectory. Every step, every tool call, every retry. Not one API call.</span></div>
+      <div class="item"><span class="no">2</span><span class="tx"><strong>How often it worked</strong> — a 70% success rate means you paid for 100 attempts and got 70 outcomes.</span></div>
+      <div class="item"><span class="no">3</span><span class="tx"><strong>What the failures cost you</strong> — when a wrong answer escapes into a business process and a human unwinds it. <em>This is the term nobody puts in the spreadsheet.</em></span></div>
+    </div>
+    <div class="punch">Reliability is a cost lever, not only a quality attribute. That is the sentence that changes how a CFO reads a model comparison.</div>
+  </div>
+  <div class="src">Formalisation per DoiT, "Cost per task, not cost per token" (August 2026). Track it per model, per route, per agent — with a hard ceiling per task.</div>
+</section>
+
+<section class="slide" data-notes="Sticker price says one thing, cost per solved task another, cleanup settles it. The 3x sticker-price model is 2.9x cheaper per solved task.">
+  <div class="kicker">The same comparison, run three ways</div>
+  <h2>The 3× sticker-price model is <span style="color:var(--bill-green)">2.9× cheaper</span> per solved task</h2>
+  <div class="body">
+    <table style="font-size:17px">
+      <tr><th>How you compare</th><th>Cheap model</th><th>Expensive model</th><th>Winner</th></tr>
+      <tr><td>Sticker price ($/M tokens)</td><td class="num">1×</td><td class="num">3×</td><td>Cheap — <em>apparently</em></td></tr>
+      <tr><td>Cost per <strong>solved</strong> task (÷ success rate)</td><td class="num">higher retries, lower success</td><td class="num">fewer attempts, higher success</td><td>Flips toward expensive</td></tr>
+      <tr><td>+ cleanup cost of escaped failures</td><td class="num">more leaks × human unwind cost</td><td class="num">fewer leaks</td><td><strong style="color:var(--bill-green)">Expensive, by 2.9×</strong></td></tr>
+    </table>
+    <div class="punch">A cheaper model with a lower success rate and a higher leak rate is routinely the more expensive model.</div>
+  </div>
+  <div class="src">Illustrative worked example using the DoiT cost-per-task framework. Cleanup cost is the modelled expense of a human unwinding one wrong answer.</div>
+</section>
+
+<section class="slide" data-notes="Real benchmarks: the ranking reverses between the halves of the table. On SWE-bench the higher success rate wins; on tau-bench cleanup flips it again.">
+  <div class="kicker">And here it is on real benchmarks</div>
+  <h2>Cost per successful task, <span class="gold">cleanup included</span></h2>
+  <div class="body">
+    <table style="font-size:16.5px">
+      <tr><th>Workload</th><th>Model</th><th>Success rate</th><th>Cost per successful task</th><th>What flips the ranking</th></tr>
+      <tr><td>SWE-bench Verified</td><td>GPT-5.6 Sol</td><td class="num">96.2%</td><td class="num">~$1.56 / solved issue</td><td>High success rate compounds</td></tr>
+      <tr><td>SWE-bench Verified</td><td>Claude Opus 4.8</td><td class="num">88.6%</td><td class="num">~$3.06 / solved issue</td><td>7.6 points of success = 2× the cost</td></tr>
+      <tr><td>τ-bench (airline support)</td><td>Claude Opus 4.8</td><td class="num">—</td><td class="num">$1.47 / correct task</td><td>4 policy violations · $100 cleanup</td></tr>
+      <tr><td>τ-bench (airline support)</td><td>GPT-5.5</td><td class="num">—</td><td class="num">$2.63 / correct task</td><td>9 policy violations · $225 cleanup</td></tr>
+    </table>
+    <div class="punch">Note the reversal between the two halves. Cleanup cost frequently exceeds the API bill — <strong>the model that wins on tokens can lose badly on unattended, high-stakes work.</strong></div>
+  </div>
+  <div class="src">DoiT, "Cost per task vs cost per token" (August 2026). Cleanup costs are the modelled expense of unwinding policy violations.</div>
+</section>
+
+<section class="slide" data-notes="Same team, two dashboards. A $500 cap throttles Engineer D at $20/PR and leaves Engineer C untouched at $50/PR. Every cost metric needs an outcome metric beside it.">
+  <div class="kicker">The reframe, applied to people</div>
+  <h2>The engineer who spends the most is <span style="color:var(--bill-green)">your cheapest engineer</span></h2>
+  <div class="body">
+    <svg viewBox="0 0 1100 330" width="100%" aria-label="Two bar charts: monthly AI spend per engineer (A $300, B $500, C $800, D $1200) versus cost per merged PR (A $25, B $33, C $50, D $20)">
+      <text x="20" y="28" fill="#cfc9b4" font-size="15" font-family="monospace">WHAT THE SPEND DASHBOARD SHOWS</text>
+      <g font-size="15" fill="#f6f1e3">
+        <text x="20" y="66">Eng A</text><rect x="90" y="50" width="105" height="22" rx="4" fill="#f5c542"/><text x="205" y="67" class="val" fill="#f6f1e3" font-family="monospace">$300</text>
+        <text x="20" y="100">Eng B</text><rect x="90" y="84" width="175" height="22" rx="4" fill="#f5c542"/><text x="275" y="101" fill="#f6f1e3" font-family="monospace">$500</text>
+        <text x="20" y="134">Eng C</text><rect x="90" y="118" width="280" height="22" rx="4" fill="#f5c542"/><text x="380" y="135" fill="#f6f1e3" font-family="monospace">$800</text>
+        <text x="20" y="168">Eng D</text><rect x="90" y="152" width="420" height="22" rx="4" fill="#ff8f7a"/><text x="520" y="169" fill="#f6f1e3" font-family="monospace">$1,200 ← "the problem"?</text>
+      </g>
+      <text x="600" y="28" fill="#cfc9b4" font-size="15" font-family="monospace">WHAT THE VALUE DASHBOARD SHOWS · COST PER MERGED PR</text>
+      <g font-size="15" fill="#f6f1e3">
+        <text x="600" y="66">A · 12 PRs</text><rect x="700" y="50" width="125" height="22" rx="4" fill="#f5c542"/><text x="835" y="67" fill="#f6f1e3" font-family="monospace">$25/PR</text>
+        <text x="600" y="100">B · 15 PRs</text><rect x="700" y="84" width="165" height="22" rx="4" fill="#f5c542"/><text x="875" y="101" fill="#f6f1e3" font-family="monospace">$33/PR</text>
+        <text x="600" y="134">C · 16 PRs</text><rect x="700" y="118" width="250" height="22" rx="4" fill="#ff8f7a"/><text x="960" y="135" fill="#f6f1e3" font-family="monospace">$50/PR ← the real problem</text>
+        <text x="600" y="168">D · 60 PRs</text><rect x="700" y="152" width="100" height="22" rx="4" fill="#7fd68a"/><text x="810" y="169" fill="#f6f1e3" font-family="monospace">$20/PR ← your best performer</text>
+      </g>
+      <text x="20" y="230" fill="#cfc9b4" font-size="17">A $500 cap would have throttled Engineer D — delivering at $20 per merged PR — and left Engineer C untouched at $50.</text>
+      <text x="20" y="262" fill="#f5c542" font-size="17" font-weight="700">Spending more is not waste when the output scales faster than the bill.</text>
+    </svg>
+    <div class="punch">Shift from token-maxing to value-maxing. Every cost metric on your dashboard needs an outcome metric beside it, or you will optimise away your best performers.</div>
+  </div>
+  <div class="src">Illustrative figures, scaled to Uber's reported range of $150–$250/engineer/month typical and $500–$2,000 for power users (2026).</div>
+</section>
+
+<section class="slide" data-notes="A volume-and-stability question, not an ideology question. Compute the break-even before you argue about it.">
+  <div class="kicker">Few-shot, fine-tune, or distil</div>
+  <h2>A volume-and-stability question, <span class="gold">not an ideology question</span></h2>
+  <div class="body">
+    <div class="statrow">
+      <div class="statbox green">
+        <div class="head mono" style="color:var(--bill-green);font-size:13px">FEW-SHOT PROMPTING — START HERE, ALWAYS</div>
+        <div class="t" style="margin-top:12px">Under ~1,000 examples, or a task still changing week to week. Zero upfront cost; you pay the example tokens every call — softened a lot when the block sits in a cacheable prefix.<br><br><em>"Is this task still changing faster than we could retrain?"</em></div>
+      </div>
+      <div class="statbox">
+        <div class="head mono" style="color:var(--gold-400);font-size:13px">FINE-TUNING</div>
+        <div class="t" style="margin-top:12px">Above ~5,000 high-quality examples, stable task, sustained volume. Buys a shorter prompt and lets a smaller base model match a larger one. Costs training, hosting, retraining.<br><br><em>"Stable for a quarter, and genuinely large volume?"</em></div>
+      </div>
+      <div class="statbox">
+        <div class="head mono" style="color:var(--gold-400);font-size:13px">DISTILLATION — THE 2026 DEFAULT FOR HIGH-VOLUME NARROW TASKS</div>
+        <div class="t" style="margin-top:12px">Use the strong model to label data, then fine-tune a small one on those labels: frontier labels → small model → floor-tier inference cost.<br><br><em>"Could we generate our training set from the expensive model we already run?"</em></div>
+      </div>
+    </div>
+    <div class="punch">Compute the break-even before you argue about it: <span class="mono">(few-shot tokens × price × monthly volume)</span> versus <span class="mono">(amortised training + hosting + per-call delta)</span>.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="Self-host honest math: ~$3,240/mo all-in per H100; below ~250M tokens/mo, buy. Engineering overhead is a 3-5x multiplier on raw rental. Measure utilisation, not cost per token.">
+  <div class="kicker">Self-host or buy</div>
+  <h2>The honest math on <span class="gold">one H100</span></h2>
+  <div class="body">
+    <div class="vs" style="grid-template-columns:3fr 2fr">
+      <div class="col">
+        <table style="font-size:15.5px">
+          <tr><th>Line item</th><th class="num">Monthly</th><th>Displacing</th><th class="num">Break-even volume</th></tr>
+          <tr><td>Cloud GPU rental (1× H100, reserved)</td><td class="num">~$1,440</td><td>Floor tier ($0.14/M)</td><td class="num">~5.7B tok/mo</td></tr>
+          <tr><td>DevOps / SRE loading</td><td class="num">~$1,500</td><td>Near-frontier ($3/M)</td><td class="num">~430M tok/mo</td></tr>
+          <tr><td>Networking, storage, observability</td><td class="num">~$300</td><td>Frontier ($5/M)</td><td class="num">~256M tok/mo</td></tr>
+          <tr><td><strong>All-in</strong></td><td class="num"><strong>~$3,240</strong></td><td>At 60–70% sustained utilisation</td><td class="num"><strong>Below ~250M tok/mo: buy</strong></td></tr>
+        </table>
+      </div>
+      <div class="col bad">
+        <div class="head">The usual reality</div>
+        <div class="statbox red" style="border:none;padding:0;background:none"><div class="n red" style="font-size:44px">10×</div><div class="t">your real cost per token at ~10% GPU utilisation — worse than premium API pricing. Industry benchmark is 65–75% utilisation; most enterprise deployments run 30–50%, inference-only analyses say 15–30%. Business-hours traffic on a 24-hour asset is low utilisation by construction.</div></div>
+      </div>
+    </div>
+    <div class="punch">The honest question is not "should we run our own models?" It is <strong>"do we have a workload predictable enough, and large enough, to keep a GPU busy?"</strong> Deloitte's crossover: self-hosting wins only above ~67–84B tokens/year.</div>
+  </div>
+  <div class="src">2026 deployment economics. Serving stack: vLLM general throughput, SGLang for prefix-heavy RAG. Reserved-contract rental; on-demand H100 typically $2,000–3,000+. Engineering overhead is a 3–5× multiplier on raw GPU rental — every business case that ignores it is wrong. Deloitte (2026).</div>
+</section>
+
+<!-- ====================== MODULE 4 ====================== -->
+
+<section class="slide divider" data-notes="Module 4: the FinOps loop — track, attribute, control, optimize — plus the circuit breakers that make an uncertain forecast survivable.">
+  <span class="module-no">MODULE 4</span>
+  <h1>You cannot govern what<br>you cannot <span style="color:var(--gold-400)">attribute</span></h1>
+  <p class="sub" style="font-size:24px">The FinOps loop for AI: track, attribute, control, optimize — plus the circuit breakers that make an uncertain forecast survivable.</p>
+  <p class="mono" style="color:var(--gold-300);font-size:18px">1 LIVE DEMO · 1 WORKED EXAMPLE · NOTEBOOK 07 + CHALLENGE + BREAK-FIX · THEN THE CAPSTONE</p>
+</section>
+
+<section class="slide" data-notes="This stopped being a side quest. 98% manage AI spend; 78% of FinOps teams report to CTO/CIO — an architecture capability, not a finance one. Many orgs are told to self-fund AI via efficiency: that is this class, stated as a mandate.">
+  <div class="kicker">State of FinOps 2026 · 1,192 practitioners · $83B+ annual cloud spend</div>
+  <h2>This stopped being <span class="gold">a side quest</span></h2>
+  <div class="body">
+    <div class="statrow">
+      <div class="statbox"><div class="n">98%</div><div class="t">of FinOps practitioners now manage AI spend — 63% in 2025, 31% in 2024. FinOps for AI is the #1 forward-looking priority.</div></div>
+      <div class="statbox"><div class="n">78%</div><div class="t">of FinOps teams report to the CTO or CIO (up 18 points since 2023). Only 8% report to the CFO. <strong>This is an architecture capability, not a finance one.</strong></div></div>
+      <div class="statbox"><div class="n">#1</div><div class="t">skill gap: AI value management. Named obstacles: visibility into AI cost, allocating it to business units, determining ROI.</div></div>
+    </div>
+    <div class="punch">The Linux Foundation launched the <strong>Tokenomics Foundation</strong> (June 2026), modelled on how FinOps standardised cloud cost a decade ago. Many organisations are being asked to self-fund AI through efficiency gains — that is this class, stated as a mandate.</div>
+  </div>
+  <div class="src">FinOps Foundation, State of FinOps 2026 (data.finops.org); Linux Foundation, June 2026.</div>
+</section>
+
+<section class="slide" data-notes="Run the loop in this order. Most teams start at step 4 because it's the fun one. The $47K incident happened because no enforcement layer existed.">
+  <div class="kicker">The loop</div>
+  <h2>Track → Attribute → Control → Optimize. <span class="gold">In that order.</span></h2>
+  <div class="body">
+    <div class="statrow four">
+      <div class="statbox"><div class="n" style="font-size:34px">1 · Track</div><div class="t">Capture usage from <strong>provider responses</strong> — the authoritative billing record, not your estimate. Normalise carefully: OpenAI counts cached tokens inside <code>prompt_tokens</code>; Anthropic reports cache reads separately. Sum naively and you double-count.</div></div>
+      <div class="statbox"><div class="n" style="font-size:34px">2 · Attribute</div><div class="t">Propagate metadata on <strong>every call</strong>: business unit, use case, environment, model, workload type, user, session. Without this you have a total, not a cost model — and a total can only be regretted.</div></div>
+      <div class="statbox"><div class="n" style="font-size:34px">3 · Control</div><div class="t">Enforce <strong>at the gateway</strong>, never in application code. Three-tier alerting: 50% notify, 80% require approval, 100% hard stop on non-critical traffic. Plus per-session circuit breakers for agents.</div></div>
+      <div class="statbox"><div class="n" style="font-size:34px">4 · Optimize</div><div class="t">Now — and only now — sort attributed spend by feature and difficulty. Everything from Modules 1–3 goes here, <strong>aimed by data rather than intuition.</strong></div></div>
+    </div>
+    <div class="punch red">A documented production incident: an agentic workflow generated <strong>$47K in compute before a budget alert fired.</strong> The fix was a real-time enforcement layer. The incident happened because none existed.</div>
+  </div>
+  <div class="src">Most teams start at step 4 because it is the fun one. Optimising without attribution means you cannot prove the saving, cannot find the next one, and cannot stop it regressing.</div>
+</section>
+
+<section class="slide" data-notes="Take-home toolkit: the minimum viable tagging schema. Start with showback, not chargeback — behaviour change without the political fight. Target 95% coverage in 30 days and report the coverage number itself.">
+  <div class="kicker">Take-home toolkit</div>
+  <h2>The minimum viable <span class="gold">tagging schema</span></h2>
+  <div class="body">
+    <div class="vs" style="grid-template-columns:1fr 1fr 1.2fr">
+      <div class="col">
+        <div class="head">Who pays</div>
+        <ul style="font-size:17px">
+          <li><code>business_unit</code> — the chargeback target</li>
+          <li><code>cost_tier</code> — 1 foundation / 2 enablement / 3 differentiation</li>
+          <li><code>use_case_id</code> — stable per use case, never per deployment</li>
+          <li><code>user_id</code> — per-user attribution, abuse detection</li>
+        </ul>
+      </div>
+      <div class="col">
+        <div class="head">What ran</div>
+        <ul style="font-size:17px">
+          <li><code>model_id</code> — provider + exact version</li>
+          <li><code>workload_type</code> — inference / embedding / fine-tune / training</li>
+          <li><code>environment</code> — dev / staging / prod</li>
+          <li><code>session_id</code> — the key to agent-loop detection and per-task costing</li>
+        </ul>
+      </div>
+      <div class="col good">
+        <div class="head">Why it matters</div>
+        <ul style="font-size:16px">
+          <li>No <code>business_unit</code> → no showback — and showback is what changes behaviour</li>
+          <li>No <code>session_id</code> → cost per call only, never cost per completed task</li>
+          <li>No <code>environment</code> → dev experiments contaminate production unit economics</li>
+          <li>Target <strong>95%+ tag coverage in 30 days</strong> — and report the coverage number itself</li>
+        </ul>
+      </div>
+    </div>
+    <div class="punch">Start with <strong>showback, not chargeback</strong>. Show teams their number for a quarter before you charge them for it — you get the behaviour change without the political fight.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="Instrument to the standard, not a vendor SDK — but as of mid-2026 no GenAI convention is marked Stable. Adopt as direction of travel; pin your version.">
+  <div class="kicker">Instrument to the standard, not to a vendor SDK</div>
+  <h2>OpenTelemetry <span class="gold">GenAI semantic conventions</span></h2>
+  <div class="body">
+    <table style="font-size:16px">
+      <tr><th>Attribute / metric</th><th>What it carries</th><th>Note</th></tr>
+      <tr><td><code>gen_ai.usage.input_tokens</code></td><td>Input tokens per call</td><td>v1.27+ — older <code>prompt_tokens</code> still co-emits in many frameworks</td></tr>
+      <tr><td><code>gen_ai.usage.output_tokens</code></td><td>Generated tokens per call</td><td>Query both naming generations during the transition</td></tr>
+      <tr><td><code>gen_ai.provider.name</code></td><td>The model provider</td><td>Renamed from <code>gen_ai.system</code> in v1.37.0 (Aug 2025)</td></tr>
+      <tr><td><code>gen_ai.request.model</code></td><td>The exact model invoked</td><td>Essential for tier-mix reporting</td></tr>
+      <tr><td><code>gen_ai.client.token.usage</code></td><td>Token histogram by type</td><td>A metric, not an attribute</td></tr>
+      <tr><td><code>invoke_agent → chat → execute_tool</code></td><td>The span hierarchy for an agent run</td><td><strong>This is what makes per-task costing possible</strong></td></tr>
+    </table>
+    <div class="punch">Status check before you standardise: as of mid-2026 <strong>no GenAI span, metric or attribute is marked Stable.</strong> Adopt it as the direction of travel, and pin your version.</div>
+  </div>
+  <div class="src">opentelemetry.io GenAI observability; semantic convention status verified 2026.</div>
+</section>
+
+<section class="slide" data-notes="'We have a spend limit' is not a control. Three questions: at what scope, read from where, what happens on breach? The prerequisite nobody mentions: persistent state.">
+  <div class="kicker">"We have a spend limit" is not a control</div>
+  <h2>What a hard cap <span class="gold">actually requires</span></h2>
+  <div class="body">
+    <div class="statrow">
+      <div class="statbox"><div class="n" style="font-size:32px">1 · Budget scopes</div><div class="t">Global proxy · team · internal user · virtual key · per-model · end customer · tag and project. Reset windows configurable in seconds to days. <strong style="color:var(--alarm-red)">Unset means never resets — a bug waiting to happen.</strong></div></div>
+      <div class="statbox"><div class="n" style="font-size:32px">2 · Rate limits</div><div class="t">Tokens/min, requests/min, max parallel requests, per-model TPM and RPM ceilings. <strong>Rate limits protect availability. Budgets protect the invoice.</strong> You need both; they fail differently.</div></div>
+      <div class="statbox red"><div class="n red" style="font-size:32px">3 · The prerequisite</div><div class="t">Budgets are enforced against spend <strong>read from a database</strong>. A gateway deployed without persistent state cannot enforce a budget at all. Governance has an architecture prerequisite — and it is the thing most often skipped in a proof of concept.</div></div>
+    </div>
+    <div class="punch">Before you call it a control, answer three questions: <strong>at what scope, read from where, and what happens on breach?</strong></div>
+  </div>
+  <div class="src">LiteLLM proxy budget and rate-limit documentation. Comparable capabilities in Portkey, Helicone, Kong AI Gateway, AWS Bedrock, Azure.</div>
+</section>
+
+<section class="slide" data-notes="Three ceilings, any one of which fires: steps, tokens/spend, wall-clock. HTTP 429 at the gateway, not a warning in a log file. A circuit breaker protects the next twenty minutes.">
+  <div class="kicker">Circuit breakers</div>
+  <h2>Three ceilings, <span class="gold">any one of which fires</span></h2>
+  <div class="body">
+    <div class="statrow">
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:13px">STEP CEILING</div><div class="t" style="margin-top:12px">Cap tool calls per task — 50 is a reasonable default. Beyond that is not a hard problem; <strong>it is a loop, and it will not resolve itself.</strong><br><br><em>"What is the most tool calls a legitimate task here has ever needed?"</em></div></div>
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:13px">TOKEN &amp; SPEND CEILING</div><div class="t" style="margin-top:12px">Cap tokens per session (200K is common) and spend per trace ID (say $5.00) — enforced against the <code>session_id</code> you tagged earlier. <strong>Which is why the tag schema comes first.</strong><br><br><em>"What is the most this single task could ever justify spending?"</em></div></div>
+      <div class="statbox"><div class="head mono" style="color:var(--gold-400);font-size:13px">WALL-CLOCK CEILING</div><div class="t" style="margin-top:12px">Cap elapsed time per task — five minutes is typical for interactive work. Catches what token counting misses: slow external tools, retry storms, agent deadlock.<br><br><em>"How long before a user would have given up anyway?"</em></div></div>
+    </div>
+    <div class="punch"><strong>HTTP 429 at the gateway, not a warning in a log file.</strong> A budget protects the month. A circuit breaker protects the next twenty minutes — and it is the only control that works while everyone is asleep.</div>
+  </div>
+  <div class="src">Uber's answer to burning a year's budget in four months was not a better forecast. It was a cap. Enforce at the gateway, never inside the model or the agent framework.</div>
+</section>
+
+<section class="slide" data-notes="Halting is the blunt instrument; steering works better. The graduated-friction ladder. Coinbase halved the bill without a wall. Halt when broken; steer when merely expensive.">
+  <div class="kicker">Graduated friction</div>
+  <h2>Halting is the blunt instrument. <span style="color:var(--bill-green)">Steering works better.</span></h2>
+  <div class="body">
+    <div class="vs" style="grid-template-columns:3fr 2fr">
+      <div class="col">
+        <div class="head">The ladder, in order</div>
+        <div class="numlist" style="gap:10px">
+          <div class="item"><span class="no">01</span><span class="tx"><strong>Visibility.</strong> Near-instant feedback on ongoing spend, with specific tips on cheaper models. Every company that solved this started here.</span></div>
+          <div class="item"><span class="no">02</span><span class="tx"><strong>Spend gates.</strong> Self-clearing warnings first; explicit budget approval higher up the chain.</span></div>
+          <div class="item"><span class="no">03</span><span class="tx"><strong>Downshifting.</strong> Route the developer to a lower-cost model rather than suspending access. They keep working; the bill bends.</span></div>
+          <div class="item"><span class="no">04</span><span class="tx"><strong>Suspension.</strong> The limit case, usually temporary — the start of a conversation, not a punishment.</span></div>
+        </div>
+      </div>
+      <div class="col good">
+        <div class="head">What steering returns</div>
+        <div class="statbox green" style="border:none;background:none;padding:0"><div class="n green" style="font-size:40px">−78%</div><div class="t">average agent spend from a cost guard that watches budget velocity and injects instructions to keep outputs succinct — instead of ending the run. Task completion: <strong>96% vs 67%</strong> under simple throttling.</div></div>
+      </div>
+    </div>
+    <div class="punch">Coinbase halved its bill without a wall — better defaults, routing and caching, and then the discovery that 91% of employees never hit their caps anyway. <strong>Halt when the run is broken. Steer when the run is merely expensive.</strong></div>
+  </div>
+  <div class="src">TokenOps enforcement benchmark (2026); Databricks, Managing AI Coding Costs at Scale (2026); Coinbase, June 2026. Most organisations only ever build the first one.</div>
+</section>
+
+<section class="slide" data-notes="Same spend, different dashboard, completely different management decision. P95 is where runaway loops hide; the median never shows them.">
+  <div class="kicker">Metrics</div>
+  <h2>The metric that <span style="color:var(--alarm-red)">hides</span>, the metric that <span style="color:var(--bill-green)">surfaces</span></h2>
+  <div class="body">
+    <div class="vs">
+      <div class="col bad">
+        <div class="head">Hides problems</div>
+        <ul>
+          <li><strong>Cost per token</strong> — falls steadily while your bill rises; it measures the market, not you</li>
+          <li><strong>Total monthly spend</strong> — moves too slowly to catch a runaway agent</li>
+          <li><strong>Cache hit rate alone</strong> — improves when you lower the threshold and serve wrong answers</li>
+          <li><strong>Tokens processed</strong> — a vanity metric that rewards consumption</li>
+        </ul>
+        <p class="small" style="color:var(--ink-3)">By the time any of these move, the incident already happened and you are explaining it, not preventing it.</p>
+      </div>
+      <div class="col good">
+        <div class="head">Surfaces problems</div>
+        <ul>
+          <li><strong>Cost per completed task</strong>, with a hard ceiling — the leading indicator for agents</li>
+          <li><strong>Cost per business outcome</strong> — per resolved ticket, per qualified lead, per approved document</li>
+          <li><strong>Tokens per task at P50 and P95</strong> — P95 is where runaway loops hide; the median never shows them</li>
+          <li><strong>% of traffic on the economy tier</strong> — the health check for your routing policy</li>
+          <li><strong>Forecast vs actual, weekly</strong> — the maturity signal a CFO recognises immediately</li>
+        </ul>
+      </div>
+    </div>
+    <div class="punch">Report cost alongside quality on the <strong>same dashboard</strong>. Dollars without task success rewards exactly the wrong optimisation.</div>
+  </div>
+</section>
+
+<section class="slide demo-slide" data-notes="nb07: a hard stop that actually fires. Optional LiteLLM Docker proxy + Langfuse free tier. Then challenge '95% coverage' + break-fix 'The cap that never fires'.">
+  <span class="demo-tag">DEMO · 12 MIN</span>
+  <h2>A hard stop that actually fires</h2>
+  <p class="mono">07_finops_telemetry.ipynb · optional LiteLLM proxy in Docker · langfuse.com free tier for the trace view</p>
+  <p class="sub">Run sheet: notebooks/DEMOS.md · Demo 7 — then "95% coverage" + "The cap that never fires"</p>
+</section>
+
+<section class="slide" data-notes="ASK THE ROOM — this becomes the 45-minute team capstone in the one-day format. The instinct is to promise a fix. The better answer names what you cannot yet know and puts a cap around it.">
+  <div class="kicker">Worked example → the capstone · ask the room, then advance</div>
+  <h2>The AI spend incident 🚨</h2>
+  <div class="body">
+    <div class="vs">
+      <div class="col bad">
+        <div class="head">Monday morning. The bill is 4.2× forecast.</div>
+        <ul>
+          <li>Support copilot · <strong>12,000 conversations/week</strong></li>
+          <li>Average <strong>6 tool calls</strong> per conversation</li>
+          <li><strong>18,000 input tokens per call</strong> — full case plus 8 similar cases</li>
+          <li>Near-frontier model · no caching · <strong>no cost owner named</strong></li>
+          <li>You do not know whether the tool calls are legitimate or a retry loop, what the success rate is, or whose budget this is</li>
+        </ul>
+      </div>
+      <div class="col good">
+        <div class="head">The question</div>
+        <p style="font-size:26px;color:var(--ink);font-weight:700;line-height:1.4">You brief the CFO in ten minutes. What do you say?</p>
+        <p class="small" style="color:var(--ink-3)">The instinct is to promise a fix. The better answer names what you cannot yet know — and puts a cap around it.</p>
+      </div>
+    </div>
+    <div class="punch">In the one-day format this is the team capstone: 45 minutes, then each team briefs "the CFO". Take two answers from the room before you advance.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="Two cuts this week, one change this quarter, one honest admission with a date and a cap. A CFO will accept an unknown with a date and a cap attached — not a confident number that's wrong twice.">
+  <div class="kicker">The AI spend incident, answered</div>
+  <h2>Two cuts this week, one change this quarter, <span class="gold">one honest admission</span></h2>
+  <div class="body">
+    <div class="statrow four">
+      <div class="statbox green"><div class="n green" style="font-size:40px">−30%</div><div class="t"><strong>This week.</strong> Turn on prefix caching and reorder the prompt. Case file and tool schemas are stable; nothing about the product changes.</div></div>
+      <div class="statbox green"><div class="n green" style="font-size:40px">−45%</div><div class="t"><strong>This week.</strong> Cut the 8 similar cases to 3 reranked: 18,000 input tokens → ~7,000, and the eval set says groundedness holds.</div></div>
+      <div class="statbox"><div class="n" style="font-size:40px">Router</div><div class="t"><strong>This quarter.</strong> Six tool calls per conversation is the real driver. Route routine intents down-tier; cap agent steps at the gateway.</div></div>
+      <div class="statbox"><div class="n" style="font-size:40px">1 metric</div><div class="t"><strong>Monday.</strong> Cost per resolved ticket, with a ceiling — and a named owner on the budget. Not tokens. Not monthly spend.</div></div>
+    </div>
+    <div class="punch">And the honest part: <em>"I don't know yet whether those six tool calls are real work or a retry loop. Here is the instrumentation that will tell us by Friday, and here is the per-session cap that protects us until then."</em> A CFO will accept an unknown with a date and a cap attached. They will not accept a confident number that turns out to be wrong twice.</div>
+  </div>
+</section>
+
+<!-- ====================== CLOSE ====================== -->
+
+<section class="slide quote" data-notes="The mature version of this discipline is not 'make the token cheaper.' It is 'is this the right unit economics at all?'">
+  <blockquote>Full automation will be prohibitively expensive for most organizations. Leading organizations will use AI to drive customer engagement rather than to cut costs.</blockquote>
+  <div class="attrib">Patrick Quinlan, Senior Director Analyst, Gartner (January 2026) — projecting GenAI cost per resolution above $3 by 2030, exceeding many offshore human agent costs</div>
+  <div class="punch" style="margin-top:36px">The mature version of this discipline is not "make the token cheaper." It is <strong>"is this the right unit economics at all?"</strong></div>
+</section>
+
+<section class="slide" data-notes="The order is not negotiable: you cannot prove a saving you could not see, and you cannot govern a system you have not instrumented. Cumulative 50-70% with quality held.">
+  <div class="kicker">Take-home toolkit</div>
+  <h2>The <span class="gold">30-60-90 day</span> plan</h2>
+  <div class="body">
+    <div class="statrow">
+      <div class="statbox">
+        <div class="head mono" style="color:var(--gold-400);font-size:13px">DAYS 1–30 · SEE THE SPEND</div>
+        <ul style="font-size:15.5px;margin-top:12px">
+          <li>Gateway in front of every LLM call</li>
+          <li>Tag every call: BU, use case, env, model, session</li>
+          <li>One dashboard: spend × model × team × use case</li>
+          <li>One alert: daily spend over a threshold</li>
+          <li>Find your top-5 most expensive call sites</li>
+        </ul>
+        <div class="s">$0–200/yr on open source. Visibility on 100% of spend — which alone changes behaviour.</div>
+      </div>
+      <div class="statbox">
+        <div class="head mono" style="color:var(--gold-400);font-size:13px">DAYS 31–60 · STOP THE WASTE</div>
+        <ul style="font-size:15.5px;margin-top:12px">
+          <li>Prompt caching on every stable prefix; static first, dynamic tail</li>
+          <li>Cut retrieval to a reranked handful</li>
+          <li>Semantic cache on the top-10 repeated queries</li>
+          <li>Cap output length; require structured outputs</li>
+          <li>Move floor and volume traffic down-tier</li>
+        </ul>
+        <div class="s">Expected: 30–50% reduction, proven by eval.</div>
+      </div>
+      <div class="statbox">
+        <div class="head mono" style="color:var(--gold-400);font-size:13px">DAYS 61–90 · GOVERN &amp; FORECAST</div>
+        <ul style="font-size:15.5px;margin-top:12px">
+          <li>Three-tier router, eval gate in the same PR</li>
+          <li>Per-team and per-user hard budget caps</li>
+          <li>Circuit breakers: steps, tokens, wall-clock</li>
+          <li>Cost per completed task, with a ceiling</li>
+          <li>Best/base/worst quarterly forecast; first joint review with Finance</li>
+        </ul>
+        <div class="s">Expected cumulative: 50–70% on the same workload.</div>
+      </div>
+    </div>
+    <div class="punch">The order is not negotiable. You cannot prove a saving you could not see, and you cannot govern a system you have not instrumented.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="Every lever with its honest range and effort. These stack multiplicatively, not additively — but each needs its own eval gate or you won't know which one broke the product.">
+  <div class="kicker">Take-home toolkit</div>
+  <h2>Where the savings come from, <span class="gold">by effort</span></h2>
+  <div class="body">
+    <div class="statrow">
+      <div class="statbox green">
+        <div class="head mono" style="color:var(--bill-green);font-size:13px">HOURS OF EFFORT</div>
+        <ul style="font-size:15.5px;margin-top:12px">
+          <li>Provider prompt caching — <strong>~30% of the total bill</strong></li>
+          <li>Prompt reordering — unlocks the above</li>
+          <li>Output caps + structured outputs — 20–40% of output</li>
+          <li>Batch API for offline work — flat 50%</li>
+          <li>Manual system-prompt compression — 20–40%</li>
+          <li>Deleting unused tool schemas — often the largest line</li>
+        </ul>
+      </div>
+      <div class="statbox">
+        <div class="head mono" style="color:var(--gold-400);font-size:13px">DAYS TO WEEKS</div>
+        <ul style="font-size:15.5px;margin-top:12px">
+          <li>Retrieval right-sizing: reranked, not raw — 30–50% of input</li>
+          <li>Chunking at 512 tokens, recursive — zero model calls</li>
+          <li>Semantic caching — 40–80% of cacheable traffic</li>
+          <li>Algorithmic compression — safe components only</li>
+          <li>Compaction + note-taking — bounds multi-turn growth</li>
+        </ul>
+      </div>
+      <div class="statbox">
+        <div class="head mono" style="color:var(--gold-400);font-size:13px">WEEKS TO A QUARTER</div>
+        <ul style="font-size:15.5px;margin-top:12px">
+          <li>Tier routing — ~30% on a calibrated production cascade</li>
+          <li>Distillation for high-volume narrow tasks</li>
+          <li>Sub-agents + just-in-time retrieval</li>
+          <li>Circuit breakers and caps — <em>prevents</em> rather than reduces</li>
+          <li>Visibility + showback — 20–40% from behaviour alone</li>
+        </ul>
+      </div>
+    </div>
+    <div class="punch">These stack <strong>multiplicatively, not additively</strong> — but each one needs its own eval gate, or you will not know which one broke the product.</div>
+  </div>
+</section>
+
+<section class="slide" data-notes="If you remember nothing else. End on the one-line version.">
+  <div class="kicker">Five things to take home</div>
+  <h2>If you remember <span class="gold">nothing else</span></h2>
+  <div class="body">
+    <div class="numlist">
+      <div class="item"><span class="no">01</span><span class="tx"><strong>Measure first. Optimise second.</strong> Visibility alone produces 20–40% through behaviour change, before you write a line of optimisation code.</span></div>
+      <div class="item"><span class="no">02</span><span class="tx"><strong>The biggest lever is a dropdown.</strong> A ~100× spread across tiers means model selection outweighs every other technique combined. Route deliberately.</span></div>
+      <div class="item"><span class="no">03</span><span class="tx"><strong>Agent cost is input cost.</strong> Agents re-read accumulated context at every step — 62% of the agent bill. Context engineering is where agent bills are won.</span></div>
+      <div class="item"><span class="no">04</span><span class="tx"><strong>Divide by the success rate.</strong> Cost per completed task, including cleanup. Reliability is a cost lever, and cleanup frequently exceeds the API bill.</span></div>
+      <div class="item"><span class="no">05</span><span class="tx"><strong>FinOps is a practice, not a project.</strong> Tags, caps, circuit breakers and a weekly forecast-versus-actual review. The savings regress the moment the loop stops.</span></div>
+    </div>
+    <div class="punch" style="font-family:var(--font-display);font-size:26px">Cheap models, small context, and a meter beat a smart model with no owner.</div>
+  </div>
+</section>
+
+<section class="slide divider" data-notes="End of day. One gateway, in front of your single largest call site, by Friday. The number you find is where your first 30% is hiding.">
+  <span class="module-no">YOUR 48-HOUR COMMITMENT</span>
+  <h1>Put a meter on your biggest<br>LLM call site <span style="color:var(--gold-400)">before Friday</span></h1>
+  <p class="sub" style="font-size:23px">Not a router. Not a compression pipeline. Not a governance framework. One gateway, in front of your single largest call site, tagging every request with team, use case and session. Then open the dashboard on Friday afternoon.</p>
+  <p class="sub" style="color:var(--gold-300);font-size:22px"><strong>You will find a number that surprises you — and that number is where your first 30% is hiding.</strong></p>
+</section>
+
+<section class="slide" data-notes="Appendix. Do not present these digits without checking them that morning. DeepSeek moved to peak/off-peak billing Aug 2026; Gemini 3.x Flash promo pricing expires 31 Dec 2026 — a real budget event. The ratios do not move.">
+  <div class="kicker">Appendix · a snapshot, not a constant</div>
+  <h2>The rate card <span class="gold">· per 1M tokens, standard tier</span></h2>
+  <div class="body">
+    <table style="font-size:15px">
+      <tr><th>Tier</th><th>Representative model</th><th class="num">Input</th><th class="num">Output</th><th class="num">Cache read</th><th class="num">Batch</th></tr>
+      <tr><td>Floor</td><td>DeepSeek V4-Flash class</td><td class="num">$0.14–0.22</td><td class="num">$0.28–0.66</td><td class="num">~98% off</td><td class="num">—</td></tr>
+      <tr><td>Floor</td><td>GPT-5.6 Luna class</td><td class="num">$0.20</td><td class="num">$1.20</td><td class="num">90% off</td><td class="num">50% off</td></tr>
+      <tr><td>Volume</td><td>Gemini 3.5 Flash-Lite class</td><td class="num">$0.30</td><td class="num">$2.50</td><td class="num">—</td><td class="num">50% off</td></tr>
+      <tr><td>Volume</td><td>Gemini 3.8 Flash class</td><td class="num">$0.75</td><td class="num">$3.75</td><td class="num">90% off</td><td class="num">50% off</td></tr>
+      <tr><td>Volume</td><td>Claude Haiku 4.5 class</td><td class="num">$1.00</td><td class="num">$5.00</td><td class="num">90% off</td><td class="num">50% off</td></tr>
+      <tr><td>Near-frontier</td><td>Claude Sonnet 5 class</td><td class="num">$2–3</td><td class="num">$10–15</td><td class="num">90% off</td><td class="num">50% off</td></tr>
+      <tr><td>Near-frontier</td><td>GPT-5.6 Terra class</td><td class="num">$2.00</td><td class="num">$12.00</td><td class="num">90% off</td><td class="num">50% off</td></tr>
+      <tr><td>Frontier</td><td>Claude Opus 5 class</td><td class="num">$5.00</td><td class="num">$25.00</td><td class="num">90% off</td><td class="num">50% off</td></tr>
+      <tr><td>Frontier</td><td>GPT-6 Astra class</td><td class="num">$10.00</td><td class="num">$50.00</td><td class="num">90% off</td><td class="num">50% off</td></tr>
+      <tr><td>Frontier</td><td>Claude Fable 5 / Mythos 5 class</td><td class="num">$10.00</td><td class="num">$50.00</td><td class="num">97.5% off</td><td class="num">50% off</td></tr>
+    </table>
+    <div class="punch red">Do not present these digits without checking them that morning. DeepSeek moved to peak/off-peak billing in August 2026; Gemini 3.x Flash promotional pricing expires 31 December 2026 — a real budget event. <strong>The ratios on the Module 1 slide do not move.</strong></div>
+  </div>
+  <div class="src">Published provider rate cards, September 2026: platform.claude.com · developers.openai.com · ai.google.dev · deepseek.ai. Interactive version with a forecast calculator: <a href="../playbook.html">the Playbook</a>.</div>
+</section>
+
+
+</div>
+
+<div id="grid" aria-hidden="true"></div>
+
+<div id="hud">
+  <div class="coinmeter"><img src="../assets/art/coin.svg" alt="" width="28" height="28"><span id="pos">1 / ?</span></div>
+  <div class="bar"><i></i></div>
+</div>
+<div id="help">← → navigate · N notes · O/Esc overview · <a href="../index.html">exit to site</a></div>
+<div id="notes"><div class="nt">Speaker notes</div><div class="nb"></div></div>
+
+<script src="deck.js"></script>
+</body>
+</html>

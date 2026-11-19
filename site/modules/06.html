@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 06 · Routing and cascades — Token Tycoon</title>
+<meta name="description" content="A three-tier router, and whether it's worth it: model tiers, honest savings ranges, and cost per solved task including cleanup.">
+<link rel="icon" href="../assets/art/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/art/coin.svg" alt=""> Token Tycoon</a>
+    <nav>
+      <a href="../index.html#schedule">The Day</a>
+      <a href="../index.html#modules" class="active">Modules</a>
+      <a href="../slides/index.html">Slides</a>
+      <a href="../playbook.html">Playbook</a>
+      <a href="../instructor.html">Instructor</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="tag outline" href="https://github.com/varoonsahgal/ai-cost-masterclass">GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> › <a href="../index.html#modules">Modules</a> › 06</p>
+
+  <h1>06 · A three-tier router, and whether it's worth it</h1>
+  <div class="meta-row">
+    <span class="tag">Lesson 06</span>
+    <span class="tag outline">Module 3 · Routing</span>
+    <span class="tag outline">~70 min total</span>
+    <span class="tag outline">API key required</span>
+  </div>
+
+  <h2>The situation</h2>
+  <p>Every over-provisioned AI stack gets built one reasonable decision at a time: week one, the team picks the best model and it works; month six, 80% of the inference budget is a frontier model doing classification, summarisation and yes/no triage. Teams that pull thirty days of calls and sort them by real complexity typically find <strong>60–70% of their token volume routed to an overqualified model</strong> — one team's audit took monthly API spend from $40K to $24K with no product change. The question is never "which model is best"; it is "what is the cheapest tier that clears the bar" — floor, volume, near-frontier, frontier.</p>
+
+  <h2>The one concept</h2>
+  <p>Cost per token is the wrong unit. You buy completed tasks, and you pay for the failures too — so divide the attempt cost by the success rate (a 70% success rate means you paid for 100 attempts and got 70 outcomes), then add what a failure costs to clean up when a wrong answer escapes into a business process. That unit flips rankings: on published 2026 results, a model at 3× the sticker price came out 2.9× cheaper per solved task (DoiT cost-per-task framework). Apply the same honesty to routing claims: benchmarks report 50–98% (FrugalGPT) and ~85% at 95% of GPT-4 quality (RouteLLM); calibrated production cascades report about 30% (Databricks &gt;30%; UCCI 31%, 95% CI 27–35%). Budget for the second number; celebrate the first.</p>
+
+  <h2>What you'll do</h2>
+  <div class="grid">
+    <div class="card exercise guided">
+      <div class="kind">Guided · ~25 min</div>
+      <h3>See the mechanism working</h3>
+      <p>Run notebook 06 top to bottom: send a mixed workload through a three-tier cascade, compare it against sending everything to the mid tier, then re-rank both on cost per solved task — and watch the ranking move.</p>
+    </div>
+    <div class="card exercise">
+      <div class="kind">Unguided challenge · ~15 min</div>
+      <h3>Find the flip point</h3>
+      <p><strong>Goal:</strong> find the <code>CLEANUP_COST</code> at which the cascade stops paying for itself.</p>
+      <p><strong>Constraints:</strong> use the notebook's measured accuracy and cost figures — no re-running the traffic.</p>
+      <p><strong>Acceptance:</strong> the acceptance cell prints <code>PASS</code> when your answer is within $0.01 of the true flip point.</p>
+    </div>
+    <div class="card exercise breakfix">
+      <div class="kind">Break-fix · ~15 min</div>
+      <h3>The router that promotes everyone</h3>
+      <p><strong>Symptom:</strong> the cascade's bill comes out at twice the single-model baseline. Find why and fix it. Hints are folded in the notebook — attempt first.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:28px">
+    <a class="btn" href="https://colab.research.google.com/github/varoonsahgal/ai-cost-masterclass/blob/main/notebooks/06_routing_cascade.ipynb">▶ Open notebook 06 in Colab</a>
+    <a class="btn ghost" href="../slides/index.html?s=44">Slides for this module</a>
+  </p>
+
+  <h2>Check yourself (before you peek)</h2>
+  <ul>
+    <li>A cascade costs $0.002 per task at 94% accuracy; the baseline costs $0.006 at 97%. Cleanup is $20 per wrong answer. Which is cheaper per <em>solved</em> task?</li>
+    <li>Why is asking the cheap model "how confident are you?" a weak escalation signal?</li>
+    <li>Your traffic turns out to be 60% hard. What happens to a cheap-first cascade?</li>
+  </ul>
+  <p class="muted small">Answers are folded inside the notebook's Check-yourself section.</p>
+
+  <div class="callout">
+    <div class="title">Takeaway</div>
+    Divide by the success rate — cost per solved task, including cleanup. Reliability is a cost lever, and cleanup frequently exceeds the API bill.
+  </div>
+
+  <div class="next-prev">
+    <a href="05.html">← Prev: 05 · Semantic caching</a>
+    <a href="07.html">Next: 07 · FinOps telemetry →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Token Tycoon · AI Cost Management &amp; Token Utilization. All stats trace to the <a href="../playbook.html#sources">research dossier</a> — comic numbers are jokes, labeled as such.</p>
+  </div>
+</footer>
+
+</body>
+</html>

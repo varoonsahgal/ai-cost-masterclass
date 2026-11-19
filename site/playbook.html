@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Playbook — Token Tycoon</title>
+<meta name="description" content="The take-home: the argument in five lines, the verified rate card, a forecast calculator, the honest savings table, and the 30-60-90 plan.">
+<link rel="icon" href="assets/art/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/art/coin.svg" alt=""> Token Tycoon</a>
+    <nav>
+      <a href="index.html#schedule">The Day</a>
+      <a href="index.html#modules">Modules</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="playbook.html" class="active">Playbook</a>
+      <a href="instructor.html">Instructor</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="tag outline" href="https://github.com/varoonsahgal/ai-cost-masterclass">GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> › Playbook</p>
+
+  <h1>The playbook</h1>
+  <div class="meta-row">
+    <span class="tag">Take-home</span>
+    <span class="tag outline">Everything you need after the course</span>
+  </div>
+  <p>This is the page to bookmark. The argument, the verified prices, a calculator that makes the forecast arithmetic yours, the honest savings ranges, and the plan for the next ninety days.</p>
+
+  <h2>The argument, in five lines</h2>
+  <ol>
+    <li><strong>Token price is not the unit of consumption. The task is.</strong> A chat turn and an agentic task are not the same product.</li>
+    <li><strong>Model tier is the largest single line.</strong> Identical behaviour, ~107× spread on the verified rate card below.</li>
+    <li><strong>Agent cost is input cost.</strong> Agents re-read accumulated context at every step. Context engineering beats output tweaking.</li>
+    <li><strong>Divide by the success rate, then add cleanup.</strong> A cheaper route that fails more can be the expensive one.</li>
+    <li><strong>FinOps is a practice, not a project.</strong> Track → Attribute → Control → Optimize — in that order.</li>
+  </ol>
+  <div class="callout">
+    <div class="title">Honest ranges over headlines</div>
+    A 90% input-cache discount does not take 90% off the bill — output is never cached, so the saving is roughly 30% on a chat-style workload and closer to 60% on a RAG-style one. Routing papers quote 85–98%; a production cascade on real traffic (UCCI, 2026) was 31% (95% CI 27–35%). Plan for the second; celebrate the first.
+  </div>
+
+  <h2 id="ratecard">The rate card</h2>
+  <p class="muted small">USD per 1M tokens, standard tier. <strong>Verified 5 Sep 2026 — re-check before you budget.</strong> Prices move monthly; the ratios do not. Sources: provider pricing pages, listed <a href="#sources">below</a>.</p>
+  <table>
+    <thead>
+      <tr><th>Model</th><th class="num">Input</th><th class="num">Output</th><th class="num">Cache read</th><th class="num">Cache write</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>deepseek-v4-flash</code></td><td class="num">0.14</td><td class="num">0.28</td><td class="num">0.0028</td><td class="num">—</td></tr>
+      <tr><td><code>gpt-5.6-luna</code></td><td class="num">0.20</td><td class="num">1.20</td><td class="num">0.02</td><td class="num">—</td></tr>
+      <tr><td><code>gemini-3.5-flash-lite</code></td><td class="num">0.30</td><td class="num">2.50</td><td class="num">—</td><td class="num">—</td></tr>
+      <tr><td><code>gemini-3.8-flash</code></td><td class="num">0.75</td><td class="num">3.75</td><td class="num">0.075</td><td class="num">—</td></tr>
+      <tr><td><code>claude-haiku-4-5</code></td><td class="num">1.00</td><td class="num">5.00</td><td class="num">0.10</td><td class="num">1.25</td></tr>
+      <tr><td><code>claude-sonnet-5</code></td><td class="num">2.00</td><td class="num">10.00</td><td class="num">0.20</td><td class="num">2.50</td></tr>
+      <tr><td><code>gpt-5.6-terra</code></td><td class="num">2.00</td><td class="num">12.00</td><td class="num">0.20</td><td class="num">—</td></tr>
+      <tr><td><code>gpt-5.6-sol</code></td><td class="num">4.00</td><td class="num">20.00</td><td class="num">0.40</td><td class="num">—</td></tr>
+      <tr><td><code>claude-opus-5</code></td><td class="num">5.00</td><td class="num">25.00</td><td class="num">0.50</td><td class="num">6.25</td></tr>
+      <tr><td><code>gpt-6-astra</code></td><td class="num">10.00</td><td class="num">50.00</td><td class="num">1.00</td><td class="num">—</td></tr>
+      <tr><td><code>claude-fable-5-1</code></td><td class="num">10.00</td><td class="num">50.00</td><td class="num">0.25</td><td class="num">12.50</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="calculator">Forecast calculator</h2>
+  <div class="panel">
+    <p class="muted small" style="margin-top:0">The forecast from Module 01, as a tool. The agent-steps control applies the triangular re-read multiplier: an agent re-reads its accumulated context, so total input over <em>n</em> steps is <code>n(n+1)/2 ×</code> base input. Cache applies the cache-read price to the hit share of input. Output is billed per step and is never cached.</p>
+    <div class="preset-row" role="group" aria-label="Preset scenarios">
+      <button class="preset" type="button" data-preset="bot">💬 The $1,350 support bot</button>
+      <button class="preset" type="button" data-preset="agent">🤖 The same bot, gone agentic</button>
+      <button class="preset" type="button" data-preset="tamed">🧰 Agentic, cached at 80%</button>
+      <button class="preset" type="button" data-preset="frontier">💸 Same bot, frontier tier</button>
+    </div>
+    <div class="grid cols-3">
+      <label>Calls / month<br><input id="fc-calls" type="number" min="1" value="1000000" style="width:100%"></label>
+      <label>Input tokens / call<br><input id="fc-in" type="number" min="0" value="800" style="width:100%"></label>
+      <label>Output tokens / call<br><input id="fc-out" type="number" min="0" value="200" style="width:100%"></label>
+      <label>Model<br>
+        <select id="fc-model" style="width:100%">
+          <option value="deepseek-v4-flash">deepseek-v4-flash</option>
+          <option value="gpt-5.6-luna">gpt-5.6-luna</option>
+          <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+          <option value="gemini-3.8-flash">gemini-3.8-flash</option>
+          <option value="claude-haiku-4-5">claude-haiku-4-5</option>
+          <option value="claude-sonnet-5" selected>claude-sonnet-5</option>
+          <option value="gpt-5.6-terra">gpt-5.6-terra</option>
+          <option value="gpt-5.6-sol">gpt-5.6-sol</option>
+          <option value="claude-opus-5">claude-opus-5</option>
+          <option value="gpt-6-astra">gpt-6-astra</option>
+          <option value="claude-fable-5-1">claude-fable-5-1</option>
+        </select>
+      </label>
+      <label>Cache hit rate: <span id="fc-hit-val" class="mono">0%</span><br><input id="fc-hit" type="range" min="0" max="95" value="0" style="width:100%"></label>
+      <label>Agent steps ("agent re-reads accumulated context"): <span id="fc-steps-val" class="mono">1</span><br><input id="fc-steps" type="range" min="1" max="10" value="1" style="width:100%"></label>
+    </div>
+    <pre style="margin-bottom:0"><code id="fc-out-box">—</code></pre>
+    <p class="muted small" id="fc-note" style="margin-bottom:0"></p>
+  </div>
+
+  <h2>Three ratios that don't change when prices do</h2>
+  <div class="grid cols-3">
+    <div class="stat"><div class="big">5–6×</div><div class="label">Generating a token costs 5–6× more than reading one. Decode is sequential and memory-bound; prefill is parallel. Physics, not policy.</div></div>
+    <div class="stat"><div class="big">50–97.5%</div><div class="label">A cached input token costs 50–97.5% less than a fresh one, on every major provider — if the prefix is stable.</div></div>
+    <div class="stat"><div class="big">50%</div><div class="label">Batch processing costs 50% less, flat, on every major provider — if you can tolerate the latency.</div></div>
+  </div>
+  <p class="muted small">Memorise the ratios. Look the prices up on the morning you need them.</p>
+
+  <h2>Four tiers — the vocabulary of the whole course</h2>
+  <div class="grid cols-4">
+    <div class="card"><h3>Floor</h3><p class="mono">$0.14–0.30 / M in</p><p class="small">Classification, extraction, intent routing, reformatting.</p></div>
+    <div class="card"><h3>Volume</h3><p class="mono">$0.75–1.00 / M in</p><p class="small">Summarisation, routine grounded Q&amp;A, first drafts. The workhorse tier.</p></div>
+    <div class="card"><h3>Near-frontier</h3><p class="mono">$2–5 / M in</p><p class="small">Multi-step reasoning, code generation, ambiguous customer-facing responses.</p></div>
+    <div class="card"><h3>Frontier</h3><p class="mono">$10–20 / M in</p><p class="small">Novel reasoning, high-stakes synthesis, long unattended agent runs.</p></div>
+  </div>
+  <p>Same support assistant, 1M requests at 800 in / 200 out: <strong>Floor $262 · Volume $1,350 · Near-frontier $3,600 · Frontier $18,000</strong> a month. Model selection is the largest single line on the bill, and the cheapest decision to change.</p>
+
+  <h2>Routing savings: the number to budget with, and the number to celebrate</h2>
+  <table>
+    <thead><tr><th>Source</th><th>What it is</th><th>Reported result</th><th>Setting</th></tr></thead>
+    <tbody>
+      <tr><td>FrugalGPT (Stanford, 2023)</td><td>The origin paper for model cascades</td><td>50–98% cost reduction at matched quality</td><td>Benchmark</td></tr>
+      <tr><td>RouteLLM (LMSYS / Berkeley)</td><td>A learned routing framework — the brain, not a gateway</td><td>~85% cost cut at 95% of GPT-4 quality; 14–26% routed to the strong model</td><td>Benchmark (MT-Bench)</td></tr>
+      <tr><td>RouterArena (ICLR 2026)</td><td>The open leaderboard — standardised datasets and metrics</td><td>The current way to compare routers like-for-like</td><td>Benchmark platform</td></tr>
+      <tr><td>OrcaRouter (May 2026)</td><td>Contextual bandit that adapts from deployment feedback</td><td>75.5% accuracy at $1.00 per 1,000 queries; #2 on RouterArena</td><td>Production-oriented</td></tr>
+      <tr><td>Databricks Smart Router (2026)</td><td>Request-level routing inside an internal AI gateway</td><td>&gt;30% average task cost reduction at matched quality</td><td>Production — internal</td></tr>
+      <tr><td>UCCI (2026)</td><td>Calibrated token-level uncertainty sets the escalation threshold</td><td>31% cost reduction (95% CI 27–35%) at micro-F1 = 0.91</td><td>Production — 75,000 queries</td></tr>
+    </tbody>
+  </table>
+  <p>Benchmarks with wide model spreads produce 85–98%. Real production workloads produce about 30%, with a confidence interval. <strong>Budget for the second number and celebrate the first.</strong></p>
+
+  <h2>The 30-60-90 day plan</h2>
+  <p class="muted small">Cumulative 50–70% reduction on an unoptimised workload, with quality held — in this order. The order is not negotiable: you cannot prove a saving you could not see, and you cannot govern a system you have not instrumented.</p>
+  <div class="grid cols-3">
+    <div class="card">
+      <h3>Days 1–30 · See the spend</h3>
+      <ul class="small">
+        <li>Gateway in front of every LLM call</li>
+        <li>Tag every call: BU, use case, env, model, session</li>
+        <li>One dashboard: spend × model × team × use case</li>
+        <li>One alert: daily spend over a threshold</li>
+        <li>Find your top-5 most expensive call sites</li>
+      </ul>
+      <p class="small muted">$0–$200/yr on open source. Visibility on 100% of spend — which alone changes behaviour.</p>
+    </div>
+    <div class="card">
+      <h3>Days 31–60 · Stop the waste</h3>
+      <ul class="small">
+        <li>Prompt caching on every stable prefix</li>
+        <li>Reorder: static first, dynamic tail last</li>
+        <li>Cut retrieval to a reranked handful</li>
+        <li>Semantic cache on the top-10 repeated queries</li>
+        <li>Cap output length; require structured outputs</li>
+        <li>Move floor and volume traffic down-tier</li>
+      </ul>
+      <p class="small muted">Expected: 30–50% reduction, proven by eval.</p>
+    </div>
+    <div class="card">
+      <h3>Days 61–90 · Govern &amp; forecast</h3>
+      <ul class="small">
+        <li>Three-tier router, eval gate in the same PR</li>
+        <li>Per-team and per-user hard budget caps</li>
+        <li>Circuit breakers: steps, tokens, wall-clock</li>
+        <li>Cost per completed task, with a ceiling</li>
+        <li>Best / base / worst quarterly forecast</li>
+        <li>First joint FinOps review with Finance</li>
+      </ul>
+      <p class="small muted">Expected cumulative: 50–70% on the same workload.</p>
+    </div>
+  </div>
+
+  <h2>Five things to take home</h2>
+  <ol>
+    <li><strong>Measure first. Optimise second.</strong> Visibility alone produces 20–40% through behaviour change, before you write a line of optimisation code.</li>
+    <li><strong>The biggest lever is a dropdown.</strong> A ~100× spread across tiers means model selection outweighs every other technique combined. Route deliberately.</li>
+    <li><strong>Agent cost is input cost.</strong> Agents re-read accumulated context at every step. Context engineering is where agent bills are won.</li>
+    <li><strong>Divide by the success rate.</strong> Cost per completed task, including cleanup. Reliability is a cost lever, and cleanup frequently exceeds the API bill.</li>
+    <li><strong>FinOps is a practice, not a project.</strong> Tags, caps, circuit breakers and a weekly forecast-versus-actual review. The savings regress the moment the loop stops.</li>
+  </ol>
+  <p><span class="burst">The one-line version</span>&nbsp;&nbsp;<strong>Cheap models, small context, and a meter beat a smart model with no owner.</strong></p>
+
+  <div class="callout">
+    <div class="title">Your 48-hour commitment</div>
+    Put a meter on your biggest LLM call site before Friday. Not a router. Not a compression pipeline. Not a governance framework. One gateway, in front of your single largest call site, tagging every request with team, use case and session. Then open the dashboard on Friday afternoon. You will find a number that surprises you — and that number is where your first 30% is hiding.
+  </div>
+
+  <p style="margin-top:28px">
+    <a class="btn" href="downloads/AI_Cost_Management_and_Token_Utilization_v3.pdf">⬇ Download the slide deck (PDF)</a>
+    <a class="btn ghost" href="https://github.com/varoonsahgal/ai-cost-masterclass">Course repo on GitHub</a>
+  </p>
+
+  <h2 id="sources">Sources</h2>
+  <p class="muted small">Condensed. The full list, the arithmetic behind every worked example, and the caveats on secondary write-ups are in <a href="https://github.com/varoonsahgal/ai-cost-masterclass/blob/main/RESEARCH_DOSSIER.md">RESEARCH_DOSSIER.md</a> in the repo.</p>
+  <ul class="small">
+    <li><strong>Pricing (checked 5 Sep 2026):</strong> platform.claude.com (Anthropic) · developers.openai.com (OpenAI) · ai.google.dev (Google) · deepseek.ai (DeepSeek)</li>
+    <li>FinOps Foundation, <em>State of FinOps 2026</em> (n=1,192) — <a href="https://data.finops.org/">data.finops.org</a></li>
+    <li>Menlo Ventures, <em>2025: The State of Generative AI in the Enterprise</em> (Dec 2025); Stanford HAI AI Index 2025; a16z, <em>LLMflation</em> (2024)</li>
+    <li>Gartner: agentic tasks at 5–30× chatbot tokens (Mar 2026); 50% of GenAI projects over budget through 2028 (Jun 2026); GenAI cost per resolution above $3 by 2030 (Jan 2026)</li>
+    <li>Anthropic, <em>Effective Context Engineering for AI Agents</em>; Chroma, <em>Context Rot</em> (2025)</li>
+    <li>Microsoft Research: LLMLingua (EMNLP 2023), LLMLingua-2 (ACL 2024), LongLLMLingua</li>
+    <li><em>The Token Tax of Epistemic Accuracy</em>, arXiv:2606.20898; <em>GPT Semantic Cache</em>, arXiv:2411.05276; FloTorch chunking benchmark (2026)</li>
+    <li>FrugalGPT (Stanford, 2023); RouteLLM (LMSYS/Berkeley); RouterArena (ICLR 2026); OrcaRouter, arXiv:2605.30736; UCCI, arXiv:2605.18796; Databricks, <em>Managing AI Coding Costs at Scale</em> (2026)</li>
+    <li>DoiT, <em>Cost per task vs cost per token</em> (Aug 2026); Bai et al., Stanford Digital Economy Lab, arXiv:2604.22750 (Apr 2026)</li>
+    <li>OpenTelemetry GenAI observability — <a href="https://opentelemetry.io/blog/2026/genai-observability/">opentelemetry.io</a>; LiteLLM budget docs — <a href="https://docs.litellm.ai/docs/proxy/users">docs.litellm.ai</a></li>
+    <li>Uber spend cap: Bloomberg &amp; TechCrunch (2 Jun 2026); Coinbase: Brian Armstrong (Jun 2026); Zylo, <em>2026 SaaS Management Index</em> (n=218)</li>
+  </ul>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Token Tycoon · AI Cost Management &amp; Token Utilization. All stats trace to the <a href="playbook.html#sources">research dossier</a> — comic numbers are jokes, labeled as such.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Rate card, USD per 1M tokens. cr = cache-read price; null = no cache-read price listed.
+  var RATES = {
+    "deepseek-v4-flash":     { inp: 0.14, out: 0.28,  cr: 0.0028 },
+    "gpt-5.6-luna":          { inp: 0.20, out: 1.20,  cr: 0.02 },
+    "gemini-3.5-flash-lite": { inp: 0.30, out: 2.50,  cr: null },
+    "gemini-3.8-flash":      { inp: 0.75, out: 3.75,  cr: 0.075 },
+    "claude-haiku-4-5":      { inp: 1.00, out: 5.00,  cr: 0.10 },
+    "claude-sonnet-5":       { inp: 2.00, out: 10.00, cr: 0.20 },
+    "gpt-5.6-terra":         { inp: 2.00, out: 12.00, cr: 0.20 },
+    "gpt-5.6-sol":           { inp: 4.00, out: 20.00, cr: 0.40 },
+    "claude-opus-5":         { inp: 5.00, out: 25.00, cr: 0.50 },
+    "gpt-6-astra":           { inp: 10.00, out: 50.00, cr: 1.00 },
+    "claude-fable-5-1":      { inp: 10.00, out: 50.00, cr: 0.25 }
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function money(x) {
+    var opts = x < 100
+      ? { minimumFractionDigits: 2, maximumFractionDigits: 2 }
+      : { maximumFractionDigits: 0 };
+    return "$" + x.toLocaleString("en-US", opts);
+  }
+
+  function costFor(calls, inTok, outTok, rate, hit, steps) {
+    // Agent re-reads accumulated context: total input over n steps = n(n+1)/2 x base input.
+    var effIn = steps > 1 ? (steps * (steps + 1) / 2) * inTok : inTok;
+    var effOut = outTok * steps;              // output is generated on every step, never cached
+    var crPrice = rate.cr === null ? rate.inp : rate.cr;
+    var perCall = effIn * (1 - hit) * rate.inp + effIn * hit * crPrice + effOut * rate.out;
+    return calls * perCall / 1e6;
+  }
+
+  function update() {
+    var calls = Math.max(1, Number($("fc-calls").value) || 0);
+    var inTok = Math.max(0, Number($("fc-in").value) || 0);
+    var outTok = Math.max(0, Number($("fc-out").value) || 0);
+    var model = $("fc-model").value;
+    var hitPct = Number($("fc-hit").value);
+    var steps = Number($("fc-steps").value);
+    var rate = RATES[model];
+
+    $("fc-hit-val").textContent = hitPct + "%";
+    $("fc-steps-val").textContent = String(steps);
+
+    var hit = hitPct / 100;
+    var withCache = costFor(calls, inTok, outTok, rate, hit, steps);
+    var noCache = costFor(calls, inTok, outTok, rate, 0, steps);
+    var saved = noCache - withCache;
+
+    var effIn = steps > 1 ? (steps * (steps + 1) / 2) * inTok : inTok;
+    var lines = [
+      "monthly cost  " + money(withCache) + " / mo   (" + model + ")",
+      "cached saves  " + money(saved) + " / mo  vs the same workload with no cache hits",
+      "",
+      "input/call    " + effIn.toLocaleString("en-US") + " tokens" +
+        (steps > 1 ? "   = " + steps + "(" + steps + "+1)/2 x " + inTok.toLocaleString("en-US") +
+          "  (agent re-reads accumulated context)" : ""),
+      "output/call   " + (outTok * steps).toLocaleString("en-US") + " tokens  (billed every step, never cached)",
+      "formula       calls x [ in x (1-hit) x $in  +  in x hit x $cache-read  +  out x $out ] / 1M"
+    ];
+    $("fc-out-box").textContent = lines.join("\n");
+
+    $("fc-note").textContent = rate.cr === null
+      ? "No cache-read price is listed for " + model + " on the verified rate card, so the hit-rate slider has no effect for it."
+      : "Cache-read price for " + model + ": $" + rate.cr + " per 1M tokens. Prices verified 5 Sep 2026 — re-check before you budget.";
+  }
+
+  ["fc-calls", "fc-in", "fc-out", "fc-model", "fc-hit", "fc-steps"].forEach(function (id) {
+    $(id).addEventListener("input", update);
+  });
+
+  // Preset scenarios — the deck's own worked examples (volume tier = gemini-3.8-flash at $0.75/$3.75).
+  var PRESETS = {
+    bot:      { calls: 1000000, inTok: 800, outTok: 200, model: "gemini-3.8-flash", hit: 0,  steps: 1 },
+    agent:    { calls: 1000000, inTok: 800, outTok: 200, model: "gemini-3.8-flash", hit: 0,  steps: 5 },
+    tamed:    { calls: 1000000, inTok: 800, outTok: 200, model: "gemini-3.8-flash", hit: 80, steps: 5 },
+    frontier: { calls: 1000000, inTok: 800, outTok: 200, model: "gpt-6-astra",      hit: 0,  steps: 1 }
+  };
+  document.querySelectorAll(".preset").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var p = PRESETS[btn.dataset.preset];
+      $("fc-calls").value = p.calls; $("fc-in").value = p.inTok; $("fc-out").value = p.outTok;
+      $("fc-model").value = p.model; $("fc-hit").value = p.hit; $("fc-steps").value = p.steps;
+      update();
+    });
+  });
+
+  update();
+})();
+</script>
+
+</body>
+</html>

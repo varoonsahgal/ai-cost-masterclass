@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 05 · Semantic caching — Token Tycoon</title>
+<meta name="description" content="Caching whole answers, and when that goes wrong: the four caching layers, the negation false hit, the cross-tenant leak, and the false-hit rate.">
+<link rel="icon" href="../assets/art/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/art/coin.svg" alt=""> Token Tycoon</a>
+    <nav>
+      <a href="../index.html#schedule">The Day</a>
+      <a href="../index.html#modules" class="active">Modules</a>
+      <a href="../slides/index.html">Slides</a>
+      <a href="../playbook.html">Playbook</a>
+      <a href="../instructor.html">Instructor</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="tag outline" href="https://github.com/varoonsahgal/ai-cost-masterclass">GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> › <a href="../index.html#modules">Modules</a> › 05</p>
+
+  <h1>05 · Caching whole answers, and when that goes wrong</h1>
+  <div class="meta-row">
+    <span class="tag">Lesson 05</span>
+    <span class="tag outline">Module 2 · Context shape</span>
+    <span class="tag outline">~75 min total</span>
+    <span class="tag outline">API key for the traffic replay</span>
+  </div>
+
+  <h2>The situation</h2>
+  <p>Three different things get called "caching", they intercept different traffic, and they fail differently — stack all of them. <strong>L1</strong>, exact match, returns a stored response to a byte-identical query in under a millisecond: modest hit rate, nearly free, impossible to get wrong. <strong>L2</strong>, semantic, embeds the query and returns a stored answer above a similarity threshold (typically 0.88–0.95), with published hit rates of 61.6–68.8%. <strong>L3</strong> is the provider prefix cache from Module 02 — it discounts the input, it does not skip the call. L2 is the only layer that can return a <em>confidently wrong</em> answer, and the failure is silent: "Cancel the order" and "Cancel the standing order" are nearly identical in embedding space, and the correct actions are opposite — one of them irreversible.</p>
+
+  <h2>The one concept</h2>
+  <p>Contain the failure mode, then report it honestly. Stricter thresholds — or an outright bypass — for high-risk intents (personalized, legal, financial, transactional, permission-sensitive). Namespace the cache per tenant, per user, per entitlement level. Set a TTL that matches how fast the underlying truth changes. Log every hit with its similarity score so you can audit afterwards. And never report a hit rate alone: you can drive it to 90% by lowering the threshold and quietly serving wrong answers, and the dashboard will look excellent. Hit rate and false-hit rate are a pair — same dashboard, always.</p>
+
+  <h2>What you'll do</h2>
+  <div class="grid">
+    <div class="card exercise guided">
+      <div class="kind">Guided · ~25 min</div>
+      <h3>See the mechanism working</h3>
+      <p>Run notebook 05 top to bottom: stack an exact-match and a semantic cache, watch a negated question come back with a confidently wrong cached answer, then watch one customer's answer leak to another through a cache with no tenant key.</p>
+    </div>
+    <div class="card exercise">
+      <div class="kind">Unguided challenge · ~20 min</div>
+      <h3>Tune the dial</h3>
+      <p><strong>Goal:</strong> choose <code>THRESHOLD</code>, <code>TTL</code>, and namespace settings for the notebook's cache.</p>
+      <p><strong>Constraints:</strong> hit rate ≥ 40% and false-hit rate ≤ 1% on a 200-query replay.</p>
+      <p><strong>Acceptance:</strong> the acceptance cell prints <code>PASS</code> with both rates — it checks the pair, not just the hit rate.</p>
+    </div>
+    <div class="card exercise breakfix">
+      <div class="kind">Break-fix · ~15 min</div>
+      <h3>The leak</h3>
+      <p><strong>Symptom:</strong> tenant B asks a question and receives tenant A's answer. Find the hole, close it, and show the replay no longer crosses the boundary. Hints are folded in the notebook — attempt first.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:28px">
+    <a class="btn" href="https://colab.research.google.com/github/varoonsahgal/ai-cost-masterclass/blob/main/notebooks/05_semantic_cache.ipynb">▶ Open notebook 05 in Colab</a>
+    <a class="btn ghost" href="../slides/index.html?s=33">Slides for this module</a>
+  </p>
+
+  <h2>Check yourself (before you peek)</h2>
+  <ul>
+    <li>Your cache runs a 70% hit rate, and a weekly review finds 3 wrong answers in 50 sampled hits. What share of all requests got a correct cached answer — and what do you do next?</li>
+    <li>Why doesn't an <em>exact-match</em> cache protect you from the account-balance leak?</li>
+    <li>A product manager wants the threshold dropped from 0.92 to 0.85 because the hit rate would rise from 40% to 65%. What do you ask for before agreeing?</li>
+  </ul>
+  <p class="muted small">Answers are folded inside the notebook's Check-yourself section.</p>
+
+  <div class="callout">
+    <div class="title">Takeaway</div>
+    Never accept a hit rate without a false-hit rate. A hit rate reported alone is a savings claim with the risk removed from the page.
+  </div>
+
+  <div class="next-prev">
+    <a href="04.html">← Prev: 04 · What RAG really costs</a>
+    <a href="06.html">Next: 06 · Routing and cascades →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Token Tycoon · AI Cost Management &amp; Token Utilization. All stats trace to the <a href="../playbook.html#sources">research dossier</a> — comic numbers are jokes, labeled as such.</p>
+  </div>
+</footer>
+
+</body>
+</html>

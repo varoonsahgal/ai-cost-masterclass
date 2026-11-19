@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" role="img" aria-label="Penny Billions, an original cartoon kid tycoon in a top hat and bow tie, grinning and holding up a giant gold token coin">
+  <defs>
+    <radialGradient id="coinG" cx="40%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#ffe9a3"/>
+      <stop offset="55%" stop-color="#f5c542"/>
+      <stop offset="100%" stop-color="#d9a520"/>
+    </radialGradient>
+    <linearGradient id="suitG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b5e3b"/>
+      <stop offset="100%" stop-color="#113a26"/>
+    </linearGradient>
+  </defs>
+
+  <!-- halo burst -->
+  <g opacity=".35" stroke="#f5c542" stroke-width="5" stroke-linecap="round">
+    <line x1="180" y1="8" x2="180" y2="34"/>
+    <line x1="92" y1="34" x2="106" y2="56"/>
+    <line x1="268" y1="34" x2="254" y2="56"/>
+    <line x1="52" y1="110" x2="76" y2="118"/>
+    <line x1="308" y1="110" x2="284" y2="118"/>
+  </g>
+
+  <!-- giant coin held up -->
+  <g transform="translate(258 96)">
+    <circle r="62" fill="#061209"/>
+    <circle r="58" fill="url(#coinG)" stroke="#a97c0f" stroke-width="2"/>
+    <circle r="45" fill="none" stroke="#a97c0f" stroke-width="3" stroke-dasharray="4 5"/>
+    <text y="17" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="46" fill="#061209">{&#160;}</text>
+  </g>
+
+  <!-- arm up to coin -->
+  <path d="M232 206 q14 -52 4 -74" stroke="#061209" stroke-width="30" fill="none" stroke-linecap="round"/>
+  <path d="M232 206 q14 -52 4 -74" stroke="#1b5e3b" stroke-width="22" fill="none" stroke-linecap="round"/>
+  <circle cx="234" cy="128" r="15" fill="#ffd9b8" stroke="#061209" stroke-width="5"/>
+
+  <!-- body: green tailcoat -->
+  <path d="M120 230 q60 -36 120 0 l16 120 q-76 30 -152 0 z" fill="url(#suitG)" stroke="#061209" stroke-width="6"/>
+  <!-- cream waistcoat -->
+  <path d="M152 236 q28 -16 56 0 l8 96 q-36 14 -72 0 z" fill="#f6f1e3" stroke="#061209" stroke-width="5"/>
+  <!-- gold buttons -->
+  <circle cx="180" cy="268" r="5" fill="#f5c542" stroke="#061209" stroke-width="2.5"/>
+  <circle cx="180" cy="294" r="5" fill="#f5c542" stroke="#061209" stroke-width="2.5"/>
+
+  <!-- head -->
+  <circle cx="180" cy="160" r="74" fill="#ffd9b8" stroke="#061209" stroke-width="6"/>
+  <!-- hair tuft -->
+  <path d="M120 118 q20 -26 56 -24 q-10 10 -6 16 q18 -12 42 -4 q-6 8 -2 12 q16 -6 28 2" fill="#d97b29" stroke="#061209" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- top hat -->
+  <g transform="rotate(-8 180 86)">
+    <rect x="126" y="22" width="108" height="66" rx="8" fill="#0c2b1c" stroke="#061209" stroke-width="6"/>
+    <rect x="126" y="66" width="108" height="18" fill="#f5c542" stroke="#061209" stroke-width="5"/>
+    <rect x="104" y="82" width="152" height="16" rx="8" fill="#0c2b1c" stroke="#061209" stroke-width="6"/>
+  </g>
+
+  <!-- face -->
+  <circle cx="156" cy="158" r="9" fill="#061209"/>
+  <circle cx="208" cy="158" r="9" fill="#061209"/>
+  <circle cx="153" cy="155" r="3" fill="#fff"/>
+  <circle cx="205" cy="155" r="3" fill="#fff"/>
+  <!-- rosy cheeks -->
+  <circle cx="136" cy="182" r="10" fill="#ffb199" opacity=".8"/>
+  <circle cx="224" cy="182" r="10" fill="#ffb199" opacity=".8"/>
+  <!-- grin -->
+  <path d="M146 192 q34 30 68 0 q-10 28 -34 28 q-24 0 -34 -28z" fill="#061209"/>
+  <path d="M158 204 q22 14 44 0 q-10 12 -22 12 q-12 0 -22 -12z" fill="#ff8f7a"/>
+
+  <!-- bow tie -->
+  <g transform="translate(180 238)">
+    <path d="M-4 0 L-34 -16 L-34 16 Z" fill="#f5c542" stroke="#061209" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M4 0 L34 -16 L34 16 Z" fill="#f5c542" stroke="#061209" stroke-width="5" stroke-linejoin="round"/>
+    <circle r="8" fill="#d9a520" stroke="#061209" stroke-width="5"/>
+  </g>
+
+  <!-- left arm resting on a money bag -->
+  <path d="M128 240 q-36 24 -30 64" stroke="#061209" stroke-width="30" fill="none" stroke-linecap="round"/>
+  <path d="M128 240 q-36 24 -30 64" stroke="#1b5e3b" stroke-width="22" fill="none" stroke-linecap="round"/>
+  <circle cx="99" cy="306" r="14" fill="#ffd9b8" stroke="#061209" stroke-width="5"/>
+
+  <!-- money bag -->
+  <g transform="translate(74 348)">
+    <path d="M0 0 q-34 10 -34 38 q0 26 44 26 q44 0 44 -26 q0 -28 -34 -38 z" fill="#d9a520" stroke="#061209" stroke-width="6"/>
+    <path d="M-8 -6 q18 -10 36 0 l6 -14 q-24 -10 -48 0 z" fill="#a97c0f" stroke="#061209" stroke-width="5" stroke-linejoin="round"/>
+    <text x="10" y="46" text-anchor="middle" font-family="'Alfa Slab One', serif" font-size="30" fill="#061209">$</text>
+  </g>
+
+  <!-- shoes -->
+  <ellipse cx="150" cy="394" rx="30" ry="13" fill="#061209"/>
+  <ellipse cx="216" cy="394" rx="30" ry="13" fill="#061209"/>
+</svg>

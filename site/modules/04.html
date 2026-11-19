@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 04 · What RAG really costs — Token Tycoon</title>
+<meta name="description" content="What RAG really costs: where the input tokens actually are, the two billing clocks, chunking as a cost decision, and RAG versus long context.">
+<link rel="icon" href="../assets/art/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/art/coin.svg" alt=""> Token Tycoon</a>
+    <nav>
+      <a href="../index.html#schedule">The Day</a>
+      <a href="../index.html#modules" class="active">Modules</a>
+      <a href="../slides/index.html">Slides</a>
+      <a href="../playbook.html">Playbook</a>
+      <a href="../instructor.html">Instructor</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="tag outline" href="https://github.com/varoonsahgal/ai-cost-masterclass">GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> › <a href="../index.html#modules">Modules</a> › 04</p>
+
+  <h1>04 · What RAG really costs</h1>
+  <div class="meta-row">
+    <span class="tag">Lesson 04</span>
+    <span class="tag outline">Module 2 · Context shape</span>
+    <span class="tag outline">~70 min total</span>
+    <span class="tag outline">API key for the k sweep</span>
+  </div>
+
+  <h2>The situation</h2>
+  <p>Pull one real production RAG call apart and count. In a representative 8,600-token enterprise call, the system prompt everyone optimizes is <strong>5%</strong> of the input; tool schemas (29%) and retrieved context (47%) are roughly three-quarters of the bill. And the generation call is only the last box. Two clocks run: one at build time, one on every question — embedding at ingest, re-embedding on every document change, vector storage, reranking. None of it shows up on your token dashboard, and all of it belongs on the forecast.</p>
+
+  <h2>The one concept</h2>
+  <p><code>k</code> is the largest per-query token line, and chunking is a cost decision, not just a quality one. Cutting top-20 × 1,000-token chunks to 5 × 512-token reranked chunks takes retrieved context from 20,000 to 2,560 tokens — <em>if</em> your eval set proves quality held. Complexity does not buy accuracy: recursive character splitting, with zero model calls at ingest, hit 69% end-to-end accuracy while semantic chunking hit 54% — despite semantic chunking winning retrieval recall at 91.9% (FloTorch 2026). It won the wrong metric. Know the alternative's price too: on a 972-question expert-validated safety benchmark, long-context prompting beat semantic RAG by 7.7 accuracy points at <strong>26× the per-query token cost</strong> ("The Token Tax of Epistemic Accuracy", arXiv:2606.20898) — cheap insurance in a safety-critical workflow, indefensible in a routine FAQ.</p>
+
+  <h2>What you'll do</h2>
+  <div class="grid">
+    <div class="card exercise guided">
+      <div class="kind">Guided · ~25 min</div>
+      <h3>See the mechanism working</h3>
+      <p>Run notebook 04 top to bottom: chunk a handbook three ways, sweep retrieval <code>k</code> and watch cost and answer quality move separately, then compare the whole RAG stack against simply pasting the handbook into the prompt.</p>
+    </div>
+    <div class="card exercise">
+      <div class="kind">Unguided challenge · ~20 min</div>
+      <h3>Cheapest correct k</h3>
+      <p><strong>Goal:</strong> pick a <code>(chunk_size, k)</code> configuration for the notebook's corpus.</p>
+      <p><strong>Constraints:</strong> cost per 1,000 queries at or under the target the notebook sets, with retrieval recall ≥ 0.8.</p>
+      <p><strong>Acceptance:</strong> the acceptance cell prints <code>PASS</code> with your configuration, cost, and recall.</p>
+    </div>
+    <div class="card exercise breakfix">
+      <div class="kind">Break-fix · ~10 min</div>
+      <h3>Double-billed corpus</h3>
+      <p><strong>Symptom:</strong> an ingest run in the notebook bills roughly 20× the predicted delta for a small document change. Find why and fix it. Hints are folded in the notebook — attempt first.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:28px">
+    <a class="btn" href="https://colab.research.google.com/github/varoonsahgal/ai-cost-masterclass/blob/main/notebooks/04_rag_cost.ipynb">▶ Open notebook 04 in Colab</a>
+    <a class="btn ghost" href="../slides/index.html?s=24">Slides for this module</a>
+  </p>
+
+  <h2>Check yourself (before you peek)</h2>
+  <ul>
+    <li>Chunks average 600 tokens, <code>k</code> = 12, 400,000 questions a month at $2 per million input tokens. What does retrieved context alone cost per month — and at <code>k</code> = 4?</li>
+    <li>A semantic chunker beats recursive splitting on retrieval recall yet loses on final answers. How can both be true?</li>
+    <li>Why might answers at <code>k</code> = 20 be <em>worse</em> than at <code>k</code> = 3 — not just more expensive?</li>
+  </ul>
+  <p class="muted small">Answers are folded inside the notebook's Check-yourself section.</p>
+
+  <div class="callout">
+    <div class="title">Takeaway</div>
+    A cost model that stops at the API is not a cost model. Embedding at ingest, re-embedding, vector storage, and reranking go on the same forecast as the model call.
+  </div>
+
+  <div class="next-prev">
+    <a href="03.html">← Prev: 03 · Context compression</a>
+    <a href="05.html">Next: 05 · Semantic caching →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Token Tycoon · AI Cost Management &amp; Token Utilization. All stats trace to the <a href="../playbook.html#sources">research dossier</a> — comic numbers are jokes, labeled as such.</p>
+  </div>
+</footer>
+
+</body>
+</html>

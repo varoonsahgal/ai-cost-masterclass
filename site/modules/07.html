@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 07 · FinOps telemetry — Token Tycoon</title>
+<meta name="description" content="Measuring, attributing, and capping LLM spend: the Track → Attribute → Control → Optimize loop, tagging schemas, hard caps, and circuit breakers.">
+<link rel="icon" href="../assets/art/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/art/coin.svg" alt=""> Token Tycoon</a>
+    <nav>
+      <a href="../index.html#schedule">The Day</a>
+      <a href="../index.html#modules" class="active">Modules</a>
+      <a href="../slides/index.html">Slides</a>
+      <a href="../playbook.html">Playbook</a>
+      <a href="../instructor.html">Instructor</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="tag outline" href="https://github.com/varoonsahgal/ai-cost-masterclass">GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> › <a href="../index.html#modules">Modules</a> › 07</p>
+
+  <h1>07 · Measuring, attributing, and capping LLM spend</h1>
+  <div class="meta-row">
+    <span class="tag">Lesson 07</span>
+    <span class="tag outline">Module 4 · FinOps</span>
+    <span class="tag outline">~75 min total</span>
+    <span class="tag outline">API key (cheapest tier)</span>
+  </div>
+
+  <h2>The situation</h2>
+  <p>This stopped being a side quest: 98% of FinOps practitioners now manage AI spend, and the #1 named skill gap is AI value management — with visibility into AI cost and allocating it to business units the named obstacles (FinOps Foundation, State of FinOps 2026, n=1,192). The cautionary pair from the deck: Uber burned its entire 2026 AI budget in four months and answered with a $1,500 per-employee cap; Coinbase cut its bill nearly in half while token usage kept growing — using better defaults, routing and caching in an internal gateway — then found 91% of employees never hit their caps anyway. "We have a spend limit" is not a control until you can answer: at what scope, read from where, and what happens on breach.</p>
+
+  <h2>The one concept</h2>
+  <p><strong>Track → Attribute → Control → Optimize, in that order.</strong> Track from provider responses — the authoritative billing record — and normalize carefully: OpenAI counts cached tokens <em>inside</em> <code>prompt_tokens</code>, Anthropic reports cache reads in a separate bucket; sum them naively and you double-count. Attribute by propagating metadata on every call — business unit, use case, environment, model, session — because a total without attribution cannot be managed, only regretted. Control at the gateway, never in application code: budgets enforced against persistent state, plus per-session circuit breakers — a step ceiling (~50 tool calls), token and spend ceilings (200K per session and $5 per trace are common), and a wall-clock ceiling (~5 minutes) — any one of which fires as an HTTP 429, not a warning in a log file. Only then optimize, aimed by data. Most teams start at step 4 because it is the fun one.</p>
+
+  <h2>What you'll do</h2>
+  <div class="grid">
+    <div class="card exercise guided">
+      <div class="kind">Guided · ~25 min</div>
+      <h3>See the mechanism working</h3>
+      <p>Run notebook 07 top to bottom: tag calls with OpenTelemetry-style spans, hunt down the untagged spend, watch a hard cap actually fire, then watch three independent circuit breakers catch three different kinds of runaway.</p>
+    </div>
+    <div class="card exercise">
+      <div class="kind">Unguided challenge · ~20 min</div>
+      <h3>95% coverage</h3>
+      <p><strong>Goal:</strong> tag the notebook's 12 call sites until attribution coverage is ≥95%.</p>
+      <p><strong>Constraints:</strong> no budget breach while you work — the caps stay armed.</p>
+      <p><strong>Acceptance:</strong> the acceptance cell prints <code>PASS</code> with your coverage number and a clean budget record.</p>
+    </div>
+    <div class="card exercise breakfix">
+      <div class="kind">Break-fix · ~15 min</div>
+      <h3>The cap that never fires</h3>
+      <p><strong>Symptom:</strong> the ledger shows $412 spent against a $50 cap, and no breach was ever raised. Find why the control never controlled anything, and fix it. Hints are folded in the notebook — attempt first.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:28px">
+    <a class="btn" href="https://colab.research.google.com/github/varoonsahgal/ai-cost-masterclass/blob/main/notebooks/07_finops_telemetry.ipynb">▶ Open notebook 07 in Colab</a>
+    <a class="btn ghost" href="../slides/index.html?s=57">Slides for this module</a>
+  </p>
+
+  <h2>Check yourself (before you peek)</h2>
+  <ul>
+    <li>Your dashboard shows 18% of LLM spend as "unallocated". What is the fix that actually scales?</li>
+    <li>A team's budget is $1,000, spend so far is $999.98, and the next request could cost up to $0.40. Does the budget check stop it — and what bounds the overshoot?</li>
+    <li>An agent waits ten minutes per step on a slow external API while using almost no tokens. Which circuit breaker catches it?</li>
+  </ul>
+  <p class="muted small">Answers are folded inside the notebook's Check-yourself section.</p>
+
+  <div class="callout">
+    <div class="title">Takeaway</div>
+    Track → Attribute → Control → Optimize, in that order. You cannot prove a saving you could not see, and you cannot govern a system you have not instrumented.
+  </div>
+
+  <div class="next-prev">
+    <a href="06.html">← Prev: 06 · Routing and cascades</a>
+    <a href="08.html">Next: 08 · The LiteLLM gateway →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Token Tycoon · AI Cost Management &amp; Token Utilization. All stats trace to the <a href="../playbook.html#sources">research dossier</a> — comic numbers are jokes, labeled as such.</p>
+  </div>
+</footer>
+
+</body>
+</html>

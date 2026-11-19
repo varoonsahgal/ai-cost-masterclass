@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 01 · Token economics — Token Tycoon</title>
+<meta name="description" content="Token economics and cost forecasting: how a request becomes an invoice, and the three multipliers that break every naive forecast.">
+<link rel="icon" href="../assets/art/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/art/coin.svg" alt=""> Token Tycoon</a>
+    <nav>
+      <a href="../index.html#schedule">The Day</a>
+      <a href="../index.html#modules" class="active">Modules</a>
+      <a href="../slides/index.html">Slides</a>
+      <a href="../playbook.html">Playbook</a>
+      <a href="../instructor.html">Instructor</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="tag outline" href="https://github.com/varoonsahgal/ai-cost-masterclass">GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> › <a href="../index.html#modules">Modules</a> › 01</p>
+
+  <h1>01 · Token economics and cost forecasting</h1>
+  <div class="meta-row">
+    <span class="tag">Lesson 01</span>
+    <span class="tag outline">Module 1 · Token economics</span>
+    <span class="tag outline">~75 min total</span>
+    <span class="tag outline">API key optional</span>
+  </div>
+
+  <h2>The situation</h2>
+  <p>Your team's AI feature was approved on capability. Six months from now it will be judged on cost — and the forecast in the business case was <em>price&nbsp;×&nbsp;volume</em>, which is wrong in three different ways. The same instruction costs a different amount depending on how it's phrased, which vendor tokenizes it, and — above all — whether a chatbot or an agent is asking. One real support assistant runs <strong>$262/month on the floor tier and $18,000/month on the frontier tier</strong>, for the same behavior.</p>
+
+  <h2>The one concept</h2>
+  <p>You pay for the <em>form</em> of your prompt, not its meaning — and an agent pays for that form again on every step. Three ratios survive every price change: output costs 5–6× input, cached input is 50–97.5% off, batch is 50% off. Memorize the ratios; look prices up the morning you need them.</p>
+
+  <h2>What you'll do</h2>
+  <div class="grid">
+    <div class="card exercise guided">
+      <div class="kind">Guided · ~25 min</div>
+      <h3>See the mechanism working</h3>
+      <p>Run notebook 01 top to bottom: count one instruction five ways, watch an ID shatter into nine tokens, price a million calls across four tiers, and build the forecast with its three multipliers (agentic steps, caching, routing).</p>
+    </div>
+    <div class="card exercise">
+      <div class="kind">Unguided challenge · ~20 min</div>
+      <h3>The CFO ceiling</h3>
+      <p><strong>Goal:</strong> the notebook hands you an agent workload. Get its monthly forecast under the CFO's ceiling <em>without</em> moving hard tasks off the frontier tier.</p>
+      <p><strong>Constraints:</strong> quality assumptions in the cell comments are off-limits; every lever you pull must be a line in the forecast, not a hand-wave.</p>
+      <p><strong>Acceptance:</strong> the check cell in the notebook prints <code>PASS</code> with your forecast and the levers you used.</p>
+    </div>
+    <div class="card exercise breakfix">
+      <div class="kind">Break-fix · ~15 min</div>
+      <h3>The forecast that lies</h3>
+      <p><strong>Symptom:</strong> a finished forecast cell in the notebook produces a number about 3× lower than the ledger says the same traffic actually costs. Find why, fix it, and say in one sentence which multiplier was missing. Hints are folded in the notebook — use them only after a real attempt.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:28px">
+    <a class="btn" href="https://colab.research.google.com/github/varoonsahgal/ai-cost-masterclass/blob/main/notebooks/01_token_economics.ipynb">▶ Open notebook 01 in Colab</a>
+    <a class="btn ghost" href="../slides/index.html?s=8">Slides for this module</a>
+  </p>
+
+  <h2>Check yourself (before you peek)</h2>
+  <ul>
+    <li>A 30-token disclaimer is appended to every reply. What does it cost at 1M calls/month on a mid tier — and why is the answer bigger than you first think?</li>
+    <li>An agent re-reads its context on each of 4 steps. What's the input bill relative to the chat version of the same question?</li>
+    <li>Why is a 90% cache hit rate not a 90% discount on the bill?</li>
+  </ul>
+  <p class="muted small">Answers are folded inside the notebook's Check-yourself section.</p>
+
+  <div class="callout">
+    <div class="title">Takeaway</div>
+    Never forecast per token. Forecast per completed task, publish a range, and name the trigger that moves you between scenarios — "it becomes agentic" is a budget event, not an engineering detail.
+  </div>
+
+  <div class="next-prev">
+    <span></span>
+    <a href="02.html">Next: 02 · Prompt caching →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Token Tycoon · AI Cost Management &amp; Token Utilization. All stats trace to the <a href="../playbook.html#sources">research dossier</a> — comic numbers are jokes, labeled as such.</p>
+  </div>
+</footer>
+
+</body>
+</html>

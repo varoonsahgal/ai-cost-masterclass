@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 08 · The LiteLLM gateway — Token Tycoon</title>
+<meta name="description" content="Routing through a gateway with LiteLLM: cost tracking, router groups, fallbacks, a local model — and why a router and a gateway are different products.">
+<link rel="icon" href="../assets/art/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/art/coin.svg" alt=""> Token Tycoon</a>
+    <nav>
+      <a href="../index.html#schedule">The Day</a>
+      <a href="../index.html#modules" class="active">Modules</a>
+      <a href="../slides/index.html">Slides</a>
+      <a href="../playbook.html">Playbook</a>
+      <a href="../instructor.html">Instructor</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="tag outline" href="https://github.com/varoonsahgal/ai-cost-masterclass">GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="../index.html">Home</a> › <a href="../index.html#modules">Modules</a> › 08</p>
+
+  <h1>08 · Routing through a gateway with LiteLLM</h1>
+  <div class="meta-row">
+    <span class="tag">Lesson 08</span>
+    <span class="tag outline">Module 3 · Routing</span>
+    <span class="tag outline">~75 min total</span>
+    <span class="tag outline">API key · Ollama optional</span>
+  </div>
+
+  <h2>The situation</h2>
+  <p>A router decides <em>which model</em> gets the call. A gateway is <em>where you enforce</em> budgets, keys and observability. They are not the same product, and most teams need both. The 2026 open-source default is LiteLLM: an OpenAI-compatible proxy across 100+ providers, with virtual keys, spend tracking, budgets and caching — the choice when you want control on your own infrastructure (OpenRouter is the hosted zero-ops version; Portkey the open-core enterprise one). Two cautions travel with all of them: vendor-published savings figures are marketing until you reproduce them on your own traffic, and a gateway adds a dependency in the request path, so it needs the same reliability review as any other.</p>
+
+  <h2>The one concept</h2>
+  <p>A spend limit becomes a control only when three questions have answers: <strong>at what scope</strong> (global, team, user, virtual key, per-model, tag — with a reset window, because "unset" means <em>never resets</em>, a bug waiting to happen); <strong>read from where</strong> (budgets are enforced against spend read from a database — a gateway deployed without persistent state cannot enforce a budget at all); and <strong>what happens on breach</strong>. Rate limits are the sibling control: they protect availability, budgets protect the invoice. You need both, and they fail differently.</p>
+
+  <h2>What you'll do</h2>
+  <div class="grid">
+    <div class="card exercise guided">
+      <div class="kind">Guided · ~25 min</div>
+      <h3>See the mechanism working</h3>
+      <p>Run notebook 08 top to bottom: price calls with <code>completion_cost</code>, group models into Router tiers behind one interface, watch a fallback absorb a failing model, and (optionally) drop a local Ollama model into the floor tier.</p>
+    </div>
+    <div class="card exercise">
+      <div class="kind">Unguided challenge · ~20 min</div>
+      <h3>One group to rule them all</h3>
+      <p><strong>Goal:</strong> write a Router configuration for the notebook's workload.</p>
+      <p><strong>Constraints:</strong> total cost at or under the target, and every request class covered by at least two fallbacks.</p>
+      <p><strong>Acceptance:</strong> the acceptance cell prints <code>PASS</code> with your cost and fallback coverage.</p>
+    </div>
+    <div class="card exercise breakfix">
+      <div class="kind">Break-fix · ~15 min</div>
+      <h3>The silent upgrade</h3>
+      <p><strong>Symptom:</strong> traffic that should land on the floor tier is being billed at frontier prices, and nothing errored. Find why and fix it. Hints are folded in the notebook — attempt first.</p>
+    </div>
+  </div>
+
+  <p style="margin-top:28px">
+    <a class="btn" href="https://colab.research.google.com/github/varoonsahgal/ai-cost-masterclass/blob/main/notebooks/08_litellm_gateway.ipynb">▶ Open notebook 08 in Colab</a>
+    <a class="btn ghost" href="../slides/index.html?s=47">Slides for this module</a>
+  </p>
+
+  <h2>Check yourself (before you peek)</h2>
+  <ul>
+    <li>Your <code>mid</code> group falls back to <code>frontier</code>, and the mid-tier provider is down for six peak hours. What happens to the bill — and what should you have been monitoring?</li>
+    <li>The floor model returns a wrong answer. Why doesn't the fallback fire?</li>
+    <li>Your gateway's cost logs total $8,000 for the month; the provider's invoice says $9,500. Give two reasons they could differ.</li>
+    <li>One self-hosted server costs $3,240 a month; your current API traffic costs about $540. Should you self-host for cost reasons?</li>
+  </ul>
+  <p class="muted small">Answers are folded inside the notebook's Check-yourself section.</p>
+
+  <div class="callout">
+    <div class="title">Takeaway</div>
+    A router decides which model; a gateway is where you enforce budgets, keys and observability. You need both — and they are not the same product.
+  </div>
+
+  <div class="next-prev">
+    <a href="07.html">← Prev: 07 · FinOps telemetry</a>
+    <a href="../playbook.html">Next: The playbook →</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Token Tycoon · AI Cost Management &amp; Token Utilization. All stats trace to the <a href="../playbook.html#sources">research dossier</a> — comic numbers are jokes, labeled as such.</p>
+  </div>
+</footer>
+
+</body>
+</html>

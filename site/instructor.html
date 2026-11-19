@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instructor run sheet — Token Tycoon</title>
+<meta name="description" content="The one-day agenda, demo run sheet, games, capstone facilitation, and timebox table for running the AI cost masterclass.">
+<link rel="icon" href="assets/art/coin.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/art/coin.svg" alt=""> Token Tycoon</a>
+    <nav>
+      <a href="index.html#schedule">The Day</a>
+      <a href="index.html#modules">Modules</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="playbook.html">Playbook</a>
+      <a href="instructor.html" class="active">Instructor</a>
+    </nav>
+    <div class="spacer"></div>
+    <a class="tag outline" href="https://github.com/varoonsahgal/ai-cost-masterclass">GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs"><a href="index.html">Home</a> › Instructor</p>
+
+  <h1>Instructor run sheet</h1>
+  <div class="meta-row">
+    <span class="tag">Instructor</span>
+    <span class="tag outline">One-day format</span>
+    <span class="tag outline">Offline fallback exists for every demo</span>
+  </div>
+  <p>Everything needed to run the day: the agenda, the seven demos with their room cues and wifi-dies fallbacks, the games, the capstone, and the timebox table. Exercise solutions are folded inside the notebooks under <strong>"Solution (instructor releases after the timebox)"</strong> — announce when to open them; don't paste them.</p>
+
+  <h2>The day</h2>
+  <table>
+    <thead><tr><th>Time</th><th>Block</th></tr></thead>
+    <tbody>
+      <tr><td class="num">9:00</td><td>Opening + Tokenizer Roulette warm-up</td></tr>
+      <tr><td class="num">9:30</td><td>M1 nb01 guided + CFO worked example + challenge</td></tr>
+      <tr><td class="num">10:45</td><td>The Price Is Right: Token Edition</td></tr>
+      <tr><td class="num">11:00</td><td>M2 nb02–03 + cache break-fix</td></tr>
+      <tr><td class="num">12:00</td><td>Lunch</td></tr>
+      <tr><td class="num">1:00</td><td>M2 nb04–05</td></tr>
+      <tr><td class="num">2:00</td><td>M3 nb06 + nb08</td></tr>
+      <tr><td class="num">3:15</td><td>M4 nb07</td></tr>
+      <tr><td class="num">4:15</td><td>Capstone "The AI Spend Incident"</td></tr>
+      <tr><td class="num">5:15</td><td>30-60-90 + take-homes + 48-hour commitment</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Demo run sheet</h2>
+  <table>
+    <thead><tr><th>Demo</th><th>Slide · time</th><th>What to show</th><th>Ask the room</th><th>If wifi or keys die</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>1 · Tokenizer roulette</strong><br><span class="small muted">tiktokenizer.vercel.app · platform.openai.com/tokenizer · nb01</span></td>
+        <td class="num">10 · 6 min</td>
+        <td>The same string tokenized by different vendors: a plain sentence, then a SKU shattering into many tokens. Counts differ per tokenizer, so $/1M alone is an incomplete comparison.</td>
+        <td>—</td>
+        <td>nb01's counting cells run locally with no key; the notebook is committed with real outputs.</td>
+      </tr>
+      <tr>
+        <td><strong>2 · Watch a token get predicted</strong><br><span class="small muted">poloclub.github.io/transformer-explainer</span></td>
+        <td class="num">12 · 5 min</td>
+        <td>One token being generated — the visual anchor for why decode is sequential and expensive while prefill is parallel and cheap.</td>
+        <td>—</td>
+        <td>Talk the prefill/decode economics from the slide (input 1×, output 5–6×, reasoning billed as output) — the demo is an illustration, not a dependency.</td>
+      </tr>
+      <tr>
+        <td><strong>3 · Build the forecast model live</strong><br><span class="small muted">nb01 · artificialanalysis.ai · pricepertoken.com</span></td>
+        <td class="num">19 · 8 min</td>
+        <td>The forecast function with its three multipliers — agent steps, caching, routing — and the knobs moving the monthly number.</td>
+        <td>Slide 20, the CFO question: "What happens if adoption grows 5× and we go agentic next quarter?" Take two answers before advancing — the wrong answer (×5 and stop) is the teaching moment.</td>
+        <td>nb01 runs without a key; skip the live pricing sites and use the rate card on the <a href="playbook.html#ratecard">playbook</a>.</td>
+      </tr>
+      <tr>
+        <td><strong>4 · Cache hit, cache miss, invalidation trap</strong><br><span class="small muted">nb02 · live API key</span></td>
+        <td class="num">35 · 8 min</td>
+        <td>A cold cache write, a hit, then the timestamp silently killing it — with the running cost ledger printing the price of each call.</td>
+        <td>—</td>
+        <td>The notebook is committed with outputs from a real run; without a key, cells print labelled placeholders and the ledger stays honest.</td>
+      </tr>
+      <tr>
+        <td><strong>5 · Cut the bill, prove the quality held</strong><br><span class="small muted">nb03 · nb04 · nb05</span></td>
+        <td class="num">38 · 10 min</td>
+        <td>Hand compression with the eval run twice; the k sweep moving cost and quality separately; the semantic-cache false hit.</td>
+        <td>Slide 39, prompt surgery: "Which single change saves the most?" Take two answers before advancing — most rooms pick the system prompt, the smallest line on the slide.</td>
+        <td>Compression, chunking, retrieval, and the false-hit demos run offline; only the eval and traffic cells need a key. Committed outputs cover the rest.</td>
+      </tr>
+      <tr>
+        <td><strong>6 · Build a three-tier router live</strong><br><span class="small muted">nb06 · live keys for at least two tiers</span></td>
+        <td class="num">48 · 15 min</td>
+        <td>The cascade with its calibration step and quality gate, then the cost-per-solved-task re-ranking.</td>
+        <td>—</td>
+        <td>With one key, set all three tier variables to the same model (notebooks/README) — the arithmetic still works, only the price gap disappears. Or walk the committed outputs.</td>
+      </tr>
+      <tr>
+        <td><strong>7 · A hard stop that actually fires</strong><br><span class="small muted">nb07 · optional LiteLLM proxy in Docker · langfuse.com free tier for the trace view</span></td>
+        <td class="num">64 · 12 min</td>
+        <td>A budget cap firing mid-run, then the three circuit breakers (steps, tokens/spend, wall-clock) each catching a different runaway.</td>
+        <td>Slide 65, the AI spend incident: "You brief the CFO in ten minutes. What do you say?" Take two answers before advancing — the instinct to promise a fix is the teaching moment.</td>
+        <td>nb07's gateway and breaker simulation runs offline on the cheapest tier (well under a cent) or from committed outputs; Docker and Langfuse are optional garnish.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Games</h2>
+  <div class="grid cols-3">
+    <div class="card">
+      <h3>Tokenizer Roulette</h3>
+      <p class="small"><strong>9:00 warm-up.</strong> You pick the strings — a SKU, an emoji, a Japanese sentence, a JSON blob. The room guesses token counts before you reveal them. Nearest guess wins a chocolate coin. Lesson smuggled in: you pay for the form of the prompt, not its meaning.</p>
+    </div>
+    <div class="card">
+      <h3>The Price Is Right: Token Edition</h3>
+      <p class="small"><strong>10:45.</strong> Five workloads from the deck's own numbers; teams bid the monthly cost, closest without going over wins. Suggested board (answers from the slides): the 1M-chat support bot on the volume tier (<strong>$1,350</strong>); the same bot on the floor tier (<strong>$262</strong>); the same bot on the frontier tier (<strong>$18,000</strong>); one question answered by a five-step agent instead of chat (<strong>28×</strong> the chat cost); the CFO question end-state — 5× adoption, agentic, with caching and routing (<strong>$71,000</strong>/mo).</p>
+    </div>
+    <div class="card">
+      <h3>Cost Bingo</h3>
+      <p class="small"><strong>All day.</strong> Hand out cards at 9:00; first full row calls it. Squares: someone says "just cache it" · a forecast missing a multiplier · "90% discount ≠ 90% saving" spotted in the wild · "just paste the whole export" · a frontier model doing yes/no triage · a hit rate quoted without a false-hit rate · savings quoted against the line item, not the bill · a benchmark number in a production budget · a cap with no reset window.</p>
+    </div>
+  </div>
+
+  <h2>Capstone: "The AI Spend Incident"</h2>
+  <p><strong>4:15, 45 minutes, teams of 3–4.</strong> Monday morning: your support assistant's bill came in at <strong>4.2× forecast</strong>. What the teams know: 12,000 conversations per week · an average of 6 tool calls per conversation · 18,000 input tokens per call (the full case plus 8 similar cases) · near-frontier model · no caching · no cost owner named. They do <em>not</em> know whether the tool calls are legitimate or a retry loop, what the task success rate is, or whose budget this is.</p>
+  <p><strong>Deliverable per team:</strong> two this-week cuts with percentages, one this-quarter change, and one honest admission with a cap attached. <strong>Hint release:</strong> at 15 minutes ("where is most of the 18,000 tokens coming from?") and at 30 minutes ("which of Module 02's levers needs no product change?"). Teams brief the room as if it were the CFO's ten minutes.</p>
+  <details>
+    <summary>Instructor only — what good answers look like (slide 66's four moves)</summary>
+    <ul class="small">
+      <li><strong>This week, −30%:</strong> turn on prefix caching and reorder the prompt — the case file and tool schemas are stable; nothing about the product changes.</li>
+      <li><strong>This week, −45%:</strong> cut the 8 similar cases to 3 reranked; 18,000 input tokens becomes about 7,000, and the eval set says groundedness holds.</li>
+      <li><strong>This quarter:</strong> six tool calls per conversation is the real driver — route routine intents down-tier and cap agent steps at the gateway.</li>
+      <li><strong>Monday, one metric:</strong> cost per resolved ticket, with a ceiling — and a named owner on the budget. Not tokens. Not monthly spend.</li>
+      <li><strong>The honest part:</strong> "I do not know yet whether those six tool calls are real work or a retry loop. Here is the instrumentation that will tell us by Friday, and here is the per-session cap that protects us until then." A CFO will accept an unknown with a date and a cap attached; they will not accept a confident number that turns out to be wrong twice.</li>
+    </ul>
+    <p class="small muted">Score generously on the admission + cap; score hard on any team that quotes a savings percentage against a line item instead of the total bill.</p>
+  </details>
+
+  <h2>Timeboxes and hint release</h2>
+  <p class="muted small">Hints live folded inside each notebook; the ladders never contain the fix. Standard release: open hint 1 at half the timebox, hint 2 at three-quarters, and the folded solution after the timebox ends.</p>
+  <table>
+    <thead><tr><th>Module</th><th>Unguided challenge</th><th class="num">Timebox</th><th>Break-fix</th><th class="num">Timebox</th><th>Hints at</th></tr></thead>
+    <tbody>
+      <tr><td><a href="modules/01.html">01</a></td><td>The CFO ceiling</td><td class="num">20 min</td><td>The forecast that lies</td><td class="num">15 min</td><td class="num">10 / 15 · 8 / 11</td></tr>
+      <tr><td><a href="modules/02.html">02</a></td><td>Ninety percent, or bust</td><td class="num">20 min</td><td>The cache that never hits</td><td class="num">15 min</td><td class="num">10 / 15 · 8 / 11</td></tr>
+      <tr><td><a href="modules/03.html">03</a></td><td>Budget: 150 tokens</td><td class="num">20 min</td><td>The compression that ate the invoice</td><td class="num">10 min</td><td class="num">10 / 15 · 5 / 8</td></tr>
+      <tr><td><a href="modules/04.html">04</a></td><td>Cheapest correct k</td><td class="num">20 min</td><td>Double-billed corpus</td><td class="num">10 min</td><td class="num">10 / 15 · 5 / 8</td></tr>
+      <tr><td><a href="modules/05.html">05</a></td><td>Tune the dial</td><td class="num">20 min</td><td>The leak</td><td class="num">15 min</td><td class="num">10 / 15 · 8 / 11</td></tr>
+      <tr><td><a href="modules/06.html">06</a></td><td>Find the flip point</td><td class="num">15 min</td><td>The router that promotes everyone</td><td class="num">15 min</td><td class="num">8 / 11 · 8 / 11</td></tr>
+      <tr><td><a href="modules/07.html">07</a></td><td>95% coverage</td><td class="num">20 min</td><td>The cap that never fires</td><td class="num">15 min</td><td class="num">10 / 15 · 8 / 11</td></tr>
+      <tr><td><a href="modules/08.html">08</a></td><td>One group to rule them all</td><td class="num">20 min</td><td>The silent upgrade</td><td class="num">15 min</td><td class="num">10 / 15 · 8 / 11</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">"Hints at" reads: challenge hint-1 / hint-2 minutes · break-fix hint-1 / hint-2 minutes. Capstone hints are fixed at 15 and 30 minutes.</p>
+
+  <div class="callout">
+    <div class="title">Solutions</div>
+    Every challenge and break-fix solution is folded inside its notebook under <strong>"Solution (instructor releases after the timebox)"</strong>. Release by announcing the fold, after the timebox, after at least one team has presented an attempt. Nothing on this site or in the module pages leaks them.
+  </div>
+
+  <div class="callout">
+    <div class="title">On the way out</div>
+    Send attendees to the <a href="certificate.html">Certified Token Tycoon certificate</a> (<code>certificate.html?name=Their+Name</code>) — it prints landscape. Pair it with the chocolate coins from Tokenizer Roulette.
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Token Tycoon · AI Cost Management &amp; Token Utilization. All stats trace to the <a href="playbook.html#sources">research dossier</a> — comic numbers are jokes, labeled as such.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,204 @@
+/* ============================================================
+   TOKEN TYCOON deck engine — 1280×720 stage, scaled to fit
+   ============================================================ */
+
+html, body { height: 100%; }
+body.deck-body { overflow: hidden; background: var(--vault-950); }
+
+#stage {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.slide {
+  width: 1280px; height: 720px;
+  position: absolute;
+  padding: 64px 84px;
+  display: none;
+  flex-direction: column;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(245,197,66,.09), transparent 60%),
+    linear-gradient(180deg, var(--vault-900), var(--vault-950));
+  border: 1px solid var(--vault-700);
+  border-radius: 18px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.6);
+}
+.slide.active { display: flex; }
+
+.slide .kicker {
+  font-family: var(--font-mono); font-size: 15px; letter-spacing: .28em;
+  text-transform: uppercase; color: var(--gold-500); margin-bottom: 10px;
+}
+.slide h1 { font-size: 64px; margin: 0 0 10px; }
+.slide h2 { font-size: 44px; margin: 0 0 14px; color: var(--ink); }
+.slide h2 .gold { color: var(--gold-400); }
+.slide .sub { font-size: 22px; color: var(--ink-2); margin: 0 0 26px; max-width: 980px; }
+.slide .body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+.slide .src {
+  position: absolute; bottom: 26px; left: 84px; right: 240px;
+  font-size: 13px; color: var(--ink-3);
+}
+.slide .punch {
+  margin-top: 22px; padding: 14px 22px;
+  border-left: 6px solid var(--gold-500);
+  background: rgba(245,197,66,.07);
+  font-size: 21px; color: var(--ink); font-weight: 600;
+  border-radius: 0 10px 10px 0;
+}
+.slide .punch.red { border-left-color: var(--alarm-red); background: rgba(255,143,122,.07); }
+
+/* --- variants --- */
+.slide.title { justify-content: center; text-align: left; }
+.slide.title h1 { font-size: 88px; line-height: 1.04; }
+.slide.title .coin-row { position: absolute; top: 56px; right: 84px; }
+
+.slide.divider {
+  justify-content: center;
+  background:
+    radial-gradient(700px 420px at 15% 110%, rgba(245,197,66,.14), transparent 60%),
+    linear-gradient(180deg, #123d28, var(--vault-950));
+}
+.slide.divider .module-no {
+  font-family: var(--font-display); font-size: 30px; color: var(--ink-edge);
+  background: var(--gold-500); display: inline-block; padding: 6px 22px;
+  border-radius: 999px; border: 3px solid var(--ink-edge);
+  box-shadow: 5px 5px 0 var(--ink-edge); transform: rotate(-2deg);
+  margin-bottom: 26px; width: max-content;
+}
+.slide.divider h1 { font-size: 76px; }
+
+.slide.quote { justify-content: center; }
+.slide.quote blockquote {
+  font-family: var(--font-display); font-size: 46px; line-height: 1.3;
+  color: var(--ink); margin: 0; max-width: 1040px;
+}
+.slide.quote blockquote::before { content: "“"; color: var(--gold-500); font-size: 72px; line-height: 0; vertical-align: -18px; margin-right: 8px; }
+.slide.quote .attrib { margin-top: 28px; color: var(--gold-400); font-size: 20px; font-family: var(--font-mono); }
+
+.slide.demo-slide {
+  justify-content: center;
+  background: linear-gradient(180deg, #0a2416, var(--vault-950));
+  border: 2px dashed var(--gold-600);
+}
+.slide.demo-slide .demo-tag {
+  width: max-content; font-family: var(--font-display); font-size: 24px;
+  color: var(--ink-edge); background: var(--bill-green);
+  padding: 6px 20px; border-radius: 999px; border: 3px solid var(--ink-edge);
+  box-shadow: 4px 4px 0 var(--ink-edge); transform: rotate(-2deg); margin-bottom: 24px;
+}
+.slide.demo-slide h2 { font-size: 58px; }
+.slide.demo-slide .mono { color: var(--gold-300); font-size: 22px; }
+
+/* stat trio */
+.statrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.statrow.four { grid-template-columns: repeat(4, 1fr); }
+.statrow.two { grid-template-columns: repeat(2, 1fr); }
+.statbox {
+  background: rgba(7,25,15,.55); border: 1px solid var(--vault-700);
+  border-top: 5px solid var(--gold-500); border-radius: 14px; padding: 24px 26px;
+}
+.statbox .n { font-family: var(--font-display); font-size: 58px; color: var(--gold-400); line-height: 1; }
+.statbox .n.red { color: var(--alarm-red); }
+.statbox .n.green { color: var(--bill-green); }
+.statbox .t { font-size: 17px; color: var(--ink-2); margin-top: 12px; line-height: 1.45; }
+.statbox .s { font-size: 12.5px; color: var(--ink-3); margin-top: 10px; }
+.statbox.red { border-top-color: var(--alarm-red); }
+.statbox.green { border-top-color: var(--bill-green); }
+
+/* two-column compare */
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.vs .col {
+  background: rgba(7,25,15,.55); border: 1px solid var(--vault-700);
+  border-radius: 14px; padding: 22px 26px;
+}
+.vs .col .head {
+  font-family: var(--font-mono); font-size: 14px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--gold-400); margin-bottom: 12px;
+}
+.vs .col.bad .head { color: var(--alarm-red); }
+.vs .col.good .head { color: var(--bill-green); }
+.vs .col.bad { border-color: rgba(255,143,122,.4); }
+.vs .col.good { border-color: rgba(127,214,138,.4); }
+
+.slide ul { margin: 0; padding-left: 24px; font-size: 19px; color: var(--ink-2); }
+.slide ul li { margin: 8px 0; line-height: 1.45; }
+.slide ul li strong { color: var(--ink); }
+.slide ol { font-size: 19px; color: var(--ink-2); } .slide ol li { margin: 8px 0; }
+
+.slide table { font-size: 16.5px; margin: 0; }
+.slide th, .slide td { padding: 8px 12px; }
+
+/* numbered feature list */
+.numlist { display: grid; gap: 14px; }
+.numlist .item { display: flex; gap: 16px; align-items: baseline; }
+.numlist .item .no {
+  font-family: var(--font-display); color: var(--gold-500); font-size: 24px; min-width: 40px;
+}
+.numlist .item .tx { font-size: 18.5px; color: var(--ink-2); line-height: 1.45; }
+.numlist .item .tx strong { color: var(--ink); }
+
+/* ---------- HUD ---------- */
+#hud {
+  position: fixed; right: 22px; bottom: 18px; z-index: 60;
+  display: flex; align-items: center; gap: 14px;
+  font-family: var(--font-mono); font-size: 14px; color: var(--gold-300);
+  user-select: none;
+}
+#hud .coinmeter { display: flex; align-items: center; gap: 8px; }
+#hud .coinmeter svg { width: 28px; height: 28px; }
+#hud .bar { width: 130px; height: 8px; background: var(--vault-800); border-radius: 99px; overflow: hidden; border: 1px solid var(--vault-700); }
+#hud .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-600), var(--gold-400)); width: 0%; }
+#help {
+  position: fixed; left: 22px; bottom: 18px; z-index: 60;
+  font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-3);
+}
+#help a { color: var(--ink-2); }
+
+/* speaker notes */
+#notes {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: 60px; width: min(900px, 86vw); z-index: 70;
+  background: rgba(7,25,15,.95); border: 1.5px solid var(--gold-600);
+  border-radius: 12px; padding: 14px 20px;
+  font-size: 15px; color: var(--ink-2); display: none;
+}
+#notes.on { display: block; }
+#notes .nt { color: var(--gold-400); font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+
+/* overview */
+body.overview #stage { display: none; }
+#grid { display: none; }
+body.overview #grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  position: fixed; inset: 0; overflow-y: auto; padding: 36px;
+  align-content: start;
+}
+#grid .thumb {
+  cursor: pointer; border-radius: 8px; overflow: hidden;
+  border: 2px solid var(--vault-700); position: relative;
+  aspect-ratio: 16/9; background: var(--vault-900);
+}
+#grid .thumb:hover { border-color: var(--gold-500); }
+#grid .thumb .inner {
+  width: 1280px; height: 720px; transform-origin: top left;
+  pointer-events: none;
+}
+#grid .thumb .inner .slide { display: flex !important; position: static; }
+#grid .thumb .num {
+  position: absolute; left: 8px; top: 6px; z-index: 5;
+  font-family: var(--font-mono); font-size: 12px; color: var(--ink-edge);
+  background: var(--gold-500); border-radius: 6px; padding: 1px 7px;
+}
+
+/* ---------- print ---------- */
+@media print {
+  body.deck-body { overflow: visible; background: #fff; }
+  #stage { position: static; display: block; }
+  .slide {
+    display: flex !important; position: relative;
+    width: 100%; height: auto; min-height: 7.4in;
+    transform: none !important; margin: 0 0 16px;
+    page-break-after: always; border-radius: 0;
+  }
+  #hud, #help, #notes { display: none !important; }
+}
