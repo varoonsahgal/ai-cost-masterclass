@@ -2,7 +2,17 @@
 
 Eight notebooks. Run them **top to bottom, in order**. Each code cell has a short explanation before it, and the important ones have a note after them on how to read the output. They're committed with outputs from a real run, so you can read ahead before you have a key.
 
-If you landed here from the course repo, start at the [root README](../README.md) for the argument and the lesson table, then come back here for setup.
+## Run it on Colab (easiest)
+
+Every notebook has an **Open in Colab** badge at the top (or use
+`https://colab.research.google.com/github/varoonsahgal/ai-cost-masterclass/blob/main/notebooks/<file>`).
+Run the **bootstrap cell** first: it installs dependencies and fetches `coursekit.py`. To run live,
+add `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` (and optionally `LLM_PROVIDER`) in Colab's 🔑
+**Secrets** panel and grant the notebook access. With no key everything still runs in offline demo
+mode — and the **Your turn** exercises (one unguided challenge + one break-fix per notebook,
+hints and solutions folded) are designed to work fully offline.
+
+If you landed here from the course repo, start at the [root README](../README.md) for the argument and the lesson table, then come back here for setup. Instructor demo order lives in [DEMOS.md](DEMOS.md).
 
 | # | File | Key needed? | ~Time |
 |---|------|-------------|-------|
